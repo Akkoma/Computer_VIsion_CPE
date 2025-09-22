@@ -2,6 +2,7 @@
 import cv2
 import sys
 import logging
+import time
 
 # Configure logging
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
@@ -38,13 +39,15 @@ gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
 
 # Detect faces in the image
 logging.info("Detecting faces...")
+st = time.time()
 faces = faceCascade.detectMultiScale(
     gray,
     scaleFactor=1.1,
     minNeighbors=5,
     minSize=(30, 30),
 )
-logging.info(f"Found {len(faces)} faces.")
+et = time.time()
+logging.info(f"Found {len(faces)} faces in {et -st} seconds.")
 i = 0
 # Draw a rectangle around the faces
 for (x, y, w, h) in faces:
