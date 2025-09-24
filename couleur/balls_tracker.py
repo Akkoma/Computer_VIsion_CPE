@@ -1,126 +1,108 @@
-#!/usr/bin/env python
-
-'''
-Track a green ball using OpenCV.
-
-    Copyright (C) 2015 Conan Zhao and Simon D. Levy
-
-    This program is free software: you can redistribute it and/or modify
-    it under the terms of the GNU Lesser General Public License as 
-    published by the Free Software Foundation, either version 3 of the 
-    License, or (at your option) any later version.
-
-    This program is distributed in the hope that it will be useful,
-    but WITHOUT ANY WARRANTY; without even the implied warranty of
-    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-    GNU General Public License for more details.
-
- You should have received a copy of the GNU Lesser General Public License 
- along with this program.  If not, see <http://www.gnu.org/licenses/>.
-'''
-
-
 import cv2
 import numpy as np
-import sys
-import logging
-# For OpenCV2 image display
+import argparse
+
 WINDOW_NAME = 'GreenBallTracker' 
 
-# Configure logging
-logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
-
-# For OpenCV2 image display
-WINDOW_NAME = 'GreenBallTracker' 
-
-def track(image, color):
-
-    '''Accepts BGR image as Numpy array
-       Returns: (x,y) coordinates of centroid if found
-                (-1,-1) if no centroid was found
-                None if user hit ESC
-    '''
-
-
-    logging.info('Blurring the image to reduce noise')
+def track(image, color, contouring_type):
     blur = cv2.GaussianBlur(image, (5,5),0)
-
-    logging.info('Converting BGR image to HSV')
     hsv = cv2.cvtColor(blur, cv2.COLOR_BGR2HSV)
 
-    # define range of blue color in HSV
-    #lower_blue = np.array([336,7,98])
-    #upper_blue = np.array([336,95,85])
-    ## Threshold the HSV image to get only blue colors
-    #mask = cv2.inRange(hsv, lower_blue, upper_blue)
+    color_ranges = {
+        "green": (np.array([40,70,70]), np.array([80,200,200])),
+        "blue": (np.array([100,180,100]), np.array([140,255,255])),
+        "pink": (np.array([14,100,50]), np.array([170,255,255])),
+        "yellow": (np.array([20,100,100]), np.array([30,255,255]))
+    }
 
-    hsv_values = {"yellow" : {"lower": np.array([20, 100, 100]), "upper": np.array([30, 255, 255])},
-                    "blue"   : {"lower": np.array([100, 180, 100]), "upper": np.array([130,255,255])},
-                    "green"  : {"lower": np.array([40, 130, 100]), "upper": np.array([80, 200, 200])},
-                    "pink" : {"lower" : np.array([145, 50, 50]), "upper" : np.array([170, 255, 255])}}
+    chosen_color = color.lower() if color and color.lower() in color_ranges else "green"
+    lower_color, upper_color = color_ranges.get(chosen_color, color_ranges["green"])
+
+    mask = cv2.inRange(hsv, lower_color, upper_color)
+    element = cv2.getStructuringElement(cv2.MORPH_RECT, (3,3))
+    mask = cv2.erode(mask, element, iterations=1)
+    mask = cv2.dilate(mask, element, iterations=2)
+    mask = cv2.erode(mask, element, iterations=1)
+    mask = cv2.GaussianBlur(mask, (9,9), 2)
+    mask = cv2.medianBlur(mask, 5)
+
+    contours, hierarchy = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    valid_contours = []
+    areas = []
+    for cnt in contours:
+        area = cv2.contourArea(cnt)
+        if area > 300:
+            areas.append(area)
+            valid_contours.append(cnt)
+    ctr = (-1, -1)
+    
+    if len(areas) > 0:
+        if contouring_type == 'first':
+            # Keep track of last center between frames
+            if not hasattr(track, "last_center") or track.last_center is None or len(valid_contours) == 0:
+                largest_contour = valid_contours[0]
+                max_area = areas[0]
+                (x, y), _ = cv2.minEnclosingCircle(largest_contour)
+                track.last_center = (x, y)
+            else:
+                last_center = track.last_center
+                min_dist = float('inf')
+                closest_idx = 0
+                for i, cnt in enumerate(valid_contours):
+                    (x, y), _ = cv2.minEnclosingCircle(cnt)
+                    dist = np.hypot(x - last_center[0], y - last_center[1])
+                    if dist < min_dist:
+                        min_dist = dist
+                        closest_idx = i
+                largest_contour = valid_contours[closest_idx]
+                max_area = areas[closest_idx]
+                (x, y), _ = cv2.minEnclosingCircle(largest_contour)
+                track.last_center = (x, y)
+        else:
+            max_area = max(areas)
+            max_index = areas.index(max_area)
+            largest_contour = valid_contours[max_index]
+       
+        (x, y), radius = cv2.minEnclosingCircle(largest_contour)
+        center = (int(x), int(y))
+        radius = int(radius)
+        ctr = center
+        x_rect, y_rect, w, h = cv2.boundingRect(largest_contour)
+
+    
+        cv2.rectangle(image, (x_rect, y_rect), (x_rect + w, y_rect + h), (0, 255, 0), 2)
+        cv2.circle(image, center, radius, (255, 0, 255), 2)
+        cv2.circle(image, center, 5, (0, 0, 255), -1)
+        #cv2.putText(image, f"Area: {int(max_area)}", (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 255, 255), 2)
+        #cv2.putText(image, f"Center: ({center[0]}, {center[1]})", (10, 60), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 255, 255), 2)
+        #cv2.putText(image, f"Color: {chosen_color.upper()}", (10, 90), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 255, 255), 2)
 
 
-    #logging.info('Thresholding the HSV image for green colors')
-    #lower = np.array([20, 100, 100])
-    #upper = np.array([30, 255, 255])
-
-
-    print(hsv_values[color]["lower"])
-
-    mask = cv2.inRange(hsv, hsv_values[color]["lower"], hsv_values[color]["upper"])
-    logging.info('Blurring the mask')
-    bmask = cv2.GaussianBlur(mask, (5,5),0)
-
-
-    logging.info('Calculating moments to find centroid')
-    moments = cv2.moments(bmask)
-    m00 = moments['m00']
-    centroid_x, centroid_y = None, None
-    if m00 != 0:
-        centroid_x = int(moments['m10']/m00)
-        centroid_y = int(moments['m01']/m00)
-
-
-    ctr = (-1,-1)
-
-    if centroid_x is not None and centroid_y is not None:
-        ctr = (centroid_x, centroid_y)
-        logging.info(f'Centroid found at: {ctr}')
-        cv2.circle(image, ctr, 10, (0,0,125), -1)
-    else:
-        logging.info('No centroid found')
-
-
+    cv2.namedWindow(WINDOW_NAME, cv2.WINDOW_NORMAL)
     cv2.imshow(WINDOW_NAME, image)
-
-
     if cv2.waitKey(1) & 0xFF == 27:
-        logging.info('ESC key pressed, exiting track function')
         ctr = None
     return ctr
 
-# Test with input from camera
 if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description='Track a colored ball using the camera.')
+    parser.add_argument('color', type=str, nargs='?', default='green', choices=['green', 'blue', 'pink', 'yellow'], help='Color to track')
+    parser.add_argument('contouring_type', type=str, nargs='?', default='largest', choices=['largest', 'first'], help='What contouring method to use')
+    args = parser.parse_args()
 
-    OPENCV_VIDEOIO_DEBUG=1
-    video = sys.argv[1]
-    color = sys.argv[2]
-    logging.info('Starting video capture from ball.mp4')
-    logging.info(f'Video source: {video}')
-    capture = cv2.VideoCapture(video)
-    
+    color = args.color
+    capture = cv2.VideoCapture(0)  # Use camera (device 0)
+
     while True:
-        logging.info('Capturing frame')
         okay, image = capture.read()
         if okay:
-            logging.info('Frame captured successfully')
-            if not track(image,color):
-                logging.info('Track function returned None or ESC pressed, breaking loop')
+            if not track(image, color, args.contouring_type):
                 break
             if cv2.waitKey(1) & 0xFF == 27:
-                logging.info('ESC key pressed in main loop, breaking loop')
                 break
         else:
-            logging.info('Capture failed')
+            print('Capture failed')
             break
 
+    capture.release()
+    cv2.destroyAllWindows()
