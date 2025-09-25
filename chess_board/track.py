@@ -6,8 +6,8 @@ import glob
 criteria = (cv.TERM_CRITERIA_EPS + cv.TERM_CRITERIA_MAX_ITER, 30, 0.001)
  
 # prepare object points, like (0,0,0), (1,0,0), (2,0,0) ....,(6,5,0)
-objp = np.zeros((6*8,3), np.float32)
-objp[:,:2] = np.mgrid[0:6,0:8].T.reshape(-1,2)
+objp = np.zeros((8*6,3), np.float32)
+objp[:,:2] = np.mgrid[0:8,0:6].T.reshape(-1,2)
  
 # Arrays to store object points and image points from all the images.
 objpoints = [] # 3d point in real world space
@@ -36,27 +36,33 @@ for fname in images:
 #cv.imshow('img', img)
 ret, mtx, dist, rvecs, tvecs = cv.calibrateCamera(objpoints, imgpoints, gray.shape[::-1], None, None)
 
-imag = cv.imread('../chess7.jpg')
-h, w = imag.shape[:2]
+imag2 = cv.imread('../WIN_20250924_17_05_53_Pro.jpg')
+h, w = imag2.shape[:2]
 newcameramtx, roi = cv.getOptimalNewCameraMatrix(mtx, dist, (w,h), 1, (w,h))
 
-## undistort
-#dst = cv.undistort(img, mtx, dist, None, newcameramtx)
-#
-## crop the image
-#x, y, w, h = roi
-#dst = dst[y:y+h, x:x+w]
-#cv.imwrite('calibresult2.png', dst)
-#
-
 # undistort
-mapx, mapy = cv.initUndistortRectifyMap(mtx, dist, None, newcameramtx, (w,h), 5)
-dst = cv.remap(img, mapx, mapy, cv.INTER_LINEAR)
- 
+dst = cv.undistort(imag2, mtx, dist, None, newcameramtx)
+
 # crop the image
 x, y, w, h = roi
 dst = dst[y:y+h, x:x+w]
 cv.imwrite('calibresult2.png', dst)
+
+
+imag = cv.imread('../WIN_20250924_17_05_53_Pro.jpg')
+h, w = imag.shape[:2]
+
+# undistort
+mapx, mapy = cv.initUndistortRectifyMap(mtx, dist, None, newcameramtx, (w,h), 5)
+dst = cv.remap(imag, mapx, mapy, cv.INTER_LINEAR)
+ 
+# crop the image
+x, y, w, h = roi
+dst = dst[y:y+h, x:x+w]
+cv.imwrite('calibresult.png', dst)
+im = cv.imread('calibresult.png')
+cv.imshow("calibrate", im)
+
 
 
 
