@@ -38,16 +38,16 @@ Le code récupérera automatiquement les bonnes bornes HSV dans le dictionnaire.
 
 Exemples :  
 - `python .\balls_tracker_tracking.py ball3.mp4 yellow`  
-  ![Tracking balle jaune](/gif\color_ball_yellow.gif)  
+  ![Tracking balle jaune](/gif/color_ball_yellow.gif)  
 
 - `python .\balls_tracker_tracking.py ball3.mp4 blue`  
-  ![Tracking balle bleue](/gif\color_ball_blue.gif)  
+  ![Tracking balle bleue](/gif/color_ball_blue.gif)  
 
 - `python .\balls_tracker_tracking.py ball3.mp4 pink`  
-  ![Tracking balle rose](/gif\color_ball_pink.gif)  
+  ![Tracking balle rose](/gif/color_ball_pink.gif)  
 
 - `python .\balls_tracker_tracking.py ball3.mp4 green`  
-  ![Tracking balle verte](/gif\color_ball_green.gif)  
+  ![Tracking balle verte](/gif/color_ball_green.gif)  
 
 ---
 
@@ -112,7 +112,7 @@ Nous avons donc testé le script avec une autre vidéo contenant deux balles jau
   python .\balls_tracker_tracking.py 0 yellow largest
   ```
 
-![Tracking première balle jaune](/gif\largest.gif)
+![Tracking première balle jaune](/gif/largest.gif)
 
 ---
 
@@ -176,7 +176,7 @@ if contouring_type == 'first':
   ```
 
 - Exemples :
-![Video about tracking largest ball](/gif\first_yellow_ball.gif) 
+![Video about tracking largest ball](/gif/first_yellow_ball.gif) 
 ---
 
 ### Question 10
@@ -206,7 +206,7 @@ Apprentissage automatique de la couleur d’une balle (via webcam) :
 python apprentissage.py
 ```
 
-![Apprentissage couleur](/gif\learning_color.gif)
+![Apprentissage couleur](/gif/learning_color.gif)
 
 ---
 
