@@ -240,7 +240,7 @@ Grâce à ces mesures et à ChatGPT qui a fait la régression, nous avons obtenu
 - **Quadratique** :  
   \[ Z(s) = 1.5337 \times 10^{-4} \cdot s^2 - 0.031313 \cdot s + 1.9982 \]
 
-![image](/gif/graph_calcul)
+![image](/gif/graph_calcul.png)
 
 ![Calcul distance](/gif/calcul_distance.gif)
 
