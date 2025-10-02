@@ -8,15 +8,14 @@ def Z_lin(s):
 
 def Z_poly(s):
     """Distance estimée avec interpolation quadratique"""
-    return 1.8936e-04 * s**2 - 3.4191e-02 * s + 1.747239
+    return 1.5337e-04 * s**2 - 3.1313e-02 * s + 1.9982
 
 
-# === Paramètres pour détection couleur (exemple balle rouge) ===
-lower = np.array([145, 80, 50])    # à ajuster selon ta balle
-upper = np.array([170, 255, 255])  # à ajuster selon ta balle
+# === Paramètres pour détection couleur (exemple balle rose) ===
+lower = np.array([145, 80, 50])    # lower pink
+upper = np.array([170, 255, 255])  # upper pink
 
-cap = cv2.VideoCapture(0)  # 0 = webcam, sinon mets ton fichier vidéo
-
+cap = cv2.VideoCapture(0)  # webcam
 while True:
     ret, frame = cap.read()
     if not ret:
