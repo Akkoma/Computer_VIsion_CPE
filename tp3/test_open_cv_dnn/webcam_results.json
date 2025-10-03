@@ -1,0 +1,2437 @@
+[
+  {
+    "source": "webcam_frame_0",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.6559771299362183,
+        "bbox": [
+          593,
+          214,
+          201,
+          225
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.5612534284591675,
+        "bbox": [
+          131,
+          132,
+          425,
+          312
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.5079795122146606,
+        "bbox": [
+          28,
+          340,
+          41,
+          88
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.4859525263309479,
+        "bbox": [
+          4,
+          328,
+          94,
+          116
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.23124960064888,
+        "bbox": [
+          19,
+          350,
+          46,
+          42
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_1",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.6575843691825867,
+        "bbox": [
+          593,
+          216,
+          201,
+          224
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.5497682094573975,
+        "bbox": [
+          2,
+          325,
+          95,
+          120
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.5315302014350891,
+        "bbox": [
+          132,
+          127,
+          432,
+          321
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.5098204612731934,
+        "bbox": [
+          26,
+          340,
+          42,
+          88
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_2",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.6343282461166382,
+        "bbox": [
+          595,
+          217,
+          200,
+          221
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.5490778088569641,
+        "bbox": [
+          133,
+          126,
+          431,
+          323
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.5448775291442871,
+        "bbox": [
+          2,
+          326,
+          94,
+          118
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.5074440836906433,
+        "bbox": [
+          25,
+          340,
+          41,
+          87
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_3",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.6488484144210815,
+        "bbox": [
+          591,
+          214,
+          204,
+          225
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.5659015774726868,
+        "bbox": [
+          133,
+          130,
+          432,
+          318
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.555661141872406,
+        "bbox": [
+          2,
+          326,
+          94,
+          120
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.5280784964561462,
+        "bbox": [
+          25,
+          340,
+          41,
+          87
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_4",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.6340798139572144,
+        "bbox": [
+          592,
+          215,
+          202,
+          223
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.5505504608154297,
+        "bbox": [
+          3,
+          326,
+          94,
+          120
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.5254417061805725,
+        "bbox": [
+          133,
+          129,
+          431,
+          319
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.5079389810562134,
+        "bbox": [
+          26,
+          340,
+          41,
+          87
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_5",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.641926646232605,
+        "bbox": [
+          592,
+          214,
+          201,
+          225
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.5314761400222778,
+        "bbox": [
+          2,
+          327,
+          94,
+          118
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.5265176892280579,
+        "bbox": [
+          134,
+          130,
+          429,
+          317
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.5059739947319031,
+        "bbox": [
+          26,
+          341,
+          41,
+          86
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_6",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.6431738138198853,
+        "bbox": [
+          592,
+          214,
+          202,
+          226
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.5146543979644775,
+        "bbox": [
+          2,
+          326,
+          94,
+          119
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.4987296760082245,
+        "bbox": [
+          26,
+          340,
+          41,
+          87
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.49555379152297974,
+        "bbox": [
+          135,
+          130,
+          427,
+          318
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_7",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.6127930879592896,
+        "bbox": [
+          592,
+          215,
+          202,
+          224
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.5179298520088196,
+        "bbox": [
+          3,
+          326,
+          94,
+          119
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.5171748995780945,
+        "bbox": [
+          26,
+          340,
+          41,
+          87
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.4682190716266632,
+        "bbox": [
+          138,
+          128,
+          421,
+          320
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_8",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.6045282483100891,
+        "bbox": [
+          593,
+          214,
+          200,
+          225
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.5130153894424438,
+        "bbox": [
+          3,
+          326,
+          93,
+          119
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.503768801689148,
+        "bbox": [
+          26,
+          340,
+          41,
+          88
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.4989360570907593,
+        "bbox": [
+          132,
+          129,
+          432,
+          319
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.25889235734939575,
+        "bbox": [
+          16,
+          349,
+          46,
+          43
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_9",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.6168235540390015,
+        "bbox": [
+          592,
+          213,
+          202,
+          226
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.51381915807724,
+        "bbox": [
+          134,
+          130,
+          427,
+          317
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.5082549452781677,
+        "bbox": [
+          26,
+          340,
+          40,
+          88
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.4996654689311981,
+        "bbox": [
+          2,
+          326,
+          93,
+          119
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.2761767506599426,
+        "bbox": [
+          16,
+          349,
+          46,
+          44
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_10",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.6256346702575684,
+        "bbox": [
+          591,
+          214,
+          204,
+          224
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.5381710529327393,
+        "bbox": [
+          133,
+          130,
+          429,
+          317
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.4945262670516968,
+        "bbox": [
+          1,
+          326,
+          95,
+          119
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.49118077754974365,
+        "bbox": [
+          25,
+          339,
+          41,
+          89
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.272361159324646,
+        "bbox": [
+          15,
+          349,
+          47,
+          43
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_11",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.6429528594017029,
+        "bbox": [
+          593,
+          215,
+          201,
+          222
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.5160983800888062,
+        "bbox": [
+          132,
+          130,
+          431,
+          317
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.5082589983940125,
+        "bbox": [
+          1,
+          326,
+          95,
+          120
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.4902316629886627,
+        "bbox": [
+          25,
+          339,
+          41,
+          89
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_12",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.6503825187683105,
+        "bbox": [
+          594,
+          215,
+          200,
+          224
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.5381637215614319,
+        "bbox": [
+          133,
+          130,
+          433,
+          317
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.4957733154296875,
+        "bbox": [
+          1,
+          325,
+          95,
+          121
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.49541139602661133,
+        "bbox": [
+          25,
+          339,
+          42,
+          90
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_13",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.6975454092025757,
+        "bbox": [
+          592,
+          214,
+          202,
+          225
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.5062623023986816,
+        "bbox": [
+          137,
+          127,
+          426,
+          321
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.5023977160453796,
+        "bbox": [
+          25,
+          339,
+          42,
+          90
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.49727538228034973,
+        "bbox": [
+          0,
+          324,
+          95,
+          123
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_14",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.6585580706596375,
+        "bbox": [
+          594,
+          215,
+          200,
+          224
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.5353267192840576,
+        "bbox": [
+          141,
+          130,
+          412,
+          316
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.48360446095466614,
+        "bbox": [
+          25,
+          339,
+          41,
+          89
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.48150068521499634,
+        "bbox": [
+          2,
+          325,
+          94,
+          122
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_15",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.6552128195762634,
+        "bbox": [
+          596,
+          216,
+          198,
+          223
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.6376720666885376,
+        "bbox": [
+          138,
+          132,
+          414,
+          313
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.4758262634277344,
+        "bbox": [
+          25,
+          340,
+          41,
+          88
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.4677339494228363,
+        "bbox": [
+          2,
+          324,
+          94,
+          122
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_16",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.6654942035675049,
+        "bbox": [
+          593,
+          213,
+          202,
+          225
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.6144380569458008,
+        "bbox": [
+          134,
+          131,
+          424,
+          315
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.47609657049179077,
+        "bbox": [
+          26,
+          340,
+          41,
+          88
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.47196197509765625,
+        "bbox": [
+          2,
+          323,
+          93,
+          123
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_17",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.6210327744483948,
+        "bbox": [
+          595,
+          215,
+          198,
+          224
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.5726906657218933,
+        "bbox": [
+          136,
+          127,
+          417,
+          323
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.46277815103530884,
+        "bbox": [
+          25,
+          340,
+          41,
+          88
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.4617314338684082,
+        "bbox": [
+          2,
+          323,
+          93,
+          123
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_18",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.7130898833274841,
+        "bbox": [
+          133,
+          133,
+          421,
+          315
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.6497387886047363,
+        "bbox": [
+          594,
+          215,
+          200,
+          224
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.4699890911579132,
+        "bbox": [
+          25,
+          339,
+          41,
+          89
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.46521392464637756,
+        "bbox": [
+          2,
+          324,
+          93,
+          124
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_19",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.6149139404296875,
+        "bbox": [
+          594,
+          215,
+          199,
+          225
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.5306383967399597,
+        "bbox": [
+          119,
+          128,
+          447,
+          322
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.4813990592956543,
+        "bbox": [
+          2,
+          324,
+          93,
+          124
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.48064523935317993,
+        "bbox": [
+          25,
+          339,
+          41,
+          89
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_20",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.8355810046195984,
+        "bbox": [
+          119,
+          142,
+          452,
+          298
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.655128002166748,
+        "bbox": [
+          594,
+          212,
+          199,
+          228
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.5038356184959412,
+        "bbox": [
+          25,
+          341,
+          41,
+          88
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.4799919128417969,
+        "bbox": [
+          3,
+          324,
+          92,
+          124
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_21",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.7821077704429626,
+        "bbox": [
+          113,
+          136,
+          466,
+          303
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.6630072593688965,
+        "bbox": [
+          595,
+          212,
+          198,
+          229
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.5210766196250916,
+        "bbox": [
+          2,
+          324,
+          93,
+          124
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.49561309814453125,
+        "bbox": [
+          25,
+          340,
+          41,
+          88
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_22",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.7803848385810852,
+        "bbox": [
+          115,
+          134,
+          461,
+          308
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.6806859970092773,
+        "bbox": [
+          595,
+          212,
+          197,
+          229
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.5177085399627686,
+        "bbox": [
+          3,
+          324,
+          92,
+          124
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.4990600347518921,
+        "bbox": [
+          24,
+          340,
+          41,
+          88
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_23",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.7052233815193176,
+        "bbox": [
+          593,
+          208,
+          199,
+          233
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.7050420045852661,
+        "bbox": [
+          120,
+          129,
+          452,
+          313
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.518692672252655,
+        "bbox": [
+          2,
+          323,
+          93,
+          124
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.49735915660858154,
+        "bbox": [
+          25,
+          340,
+          41,
+          88
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_24",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.7124054431915283,
+        "bbox": [
+          593,
+          209,
+          200,
+          232
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.6425164937973022,
+        "bbox": [
+          125,
+          127,
+          441,
+          318
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.5167847871780396,
+        "bbox": [
+          2,
+          324,
+          93,
+          124
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.49489620327949524,
+        "bbox": [
+          25,
+          340,
+          41,
+          88
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_25",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.6982135772705078,
+        "bbox": [
+          592,
+          208,
+          201,
+          232
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.6284428834915161,
+        "bbox": [
+          130,
+          125,
+          427,
+          316
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.5192193984985352,
+        "bbox": [
+          25,
+          339,
+          42,
+          89
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.5146023035049438,
+        "bbox": [
+          1,
+          324,
+          96,
+          124
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_26",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.7254395484924316,
+        "bbox": [
+          593,
+          206,
+          200,
+          235
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.6215158700942993,
+        "bbox": [
+          128,
+          131,
+          432,
+          305
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.5281305909156799,
+        "bbox": [
+          24,
+          339,
+          42,
+          89
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.5212841629981995,
+        "bbox": [
+          1,
+          323,
+          95,
+          126
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_27",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.7316302061080933,
+        "bbox": [
+          591,
+          207,
+          202,
+          233
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.5048816204071045,
+        "bbox": [
+          113,
+          121,
+          453,
+          322
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.5029407143592834,
+        "bbox": [
+          24,
+          339,
+          41,
+          89
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.4795277416706085,
+        "bbox": [
+          2,
+          323,
+          93,
+          126
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_28",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.7296226024627686,
+        "bbox": [
+          591,
+          206,
+          202,
+          234
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.6580819487571716,
+        "bbox": [
+          117,
+          124,
+          440,
+          315
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.4975377917289734,
+        "bbox": [
+          24,
+          339,
+          41,
+          89
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.4947561025619507,
+        "bbox": [
+          1,
+          323,
+          93,
+          125
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_29",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.7373623251914978,
+        "bbox": [
+          111,
+          124,
+          448,
+          318
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.7205463647842407,
+        "bbox": [
+          592,
+          209,
+          201,
+          230
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.4810482859611511,
+        "bbox": [
+          25,
+          339,
+          42,
+          89
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.48049795627593994,
+        "bbox": [
+          2,
+          324,
+          93,
+          124
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_30",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.7132095098495483,
+        "bbox": [
+          592,
+          206,
+          202,
+          233
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.4764772355556488,
+        "bbox": [
+          24,
+          339,
+          42,
+          89
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.45849525928497314,
+        "bbox": [
+          1,
+          324,
+          93,
+          124
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.4122896194458008,
+        "bbox": [
+          107,
+          122,
+          459,
+          316
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_31",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.691710352897644,
+        "bbox": [
+          591,
+          208,
+          202,
+          232
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.6349109411239624,
+        "bbox": [
+          112,
+          120,
+          448,
+          321
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.4373592436313629,
+        "bbox": [
+          24,
+          339,
+          42,
+          89
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.42309677600860596,
+        "bbox": [
+          1,
+          324,
+          94,
+          124
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_32",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.6968033909797668,
+        "bbox": [
+          591,
+          207,
+          202,
+          234
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.6930020451545715,
+        "bbox": [
+          125,
+          122,
+          426,
+          319
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.4600934088230133,
+        "bbox": [
+          24,
+          339,
+          42,
+          89
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.45348212122917175,
+        "bbox": [
+          1,
+          323,
+          93,
+          125
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_33",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.6966909170150757,
+        "bbox": [
+          591,
+          209,
+          202,
+          232
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.509739100933075,
+        "bbox": [
+          119,
+          124,
+          446,
+          317
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.45283085107803345,
+        "bbox": [
+          2,
+          321,
+          94,
+          127
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.44920867681503296,
+        "bbox": [
+          25,
+          339,
+          42,
+          90
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_34",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.67585688829422,
+        "bbox": [
+          592,
+          207,
+          201,
+          235
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.49569129943847656,
+        "bbox": [
+          123,
+          126,
+          448,
+          319
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.470505952835083,
+        "bbox": [
+          25,
+          338,
+          42,
+          90
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.44995471835136414,
+        "bbox": [
+          -3,
+          307,
+          102,
+          129
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_35",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.679570198059082,
+        "bbox": [
+          592,
+          208,
+          202,
+          234
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.651496410369873,
+        "bbox": [
+          120,
+          133,
+          455,
+          305
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.44852206110954285,
+        "bbox": [
+          26,
+          338,
+          42,
+          89
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.4384573698043823,
+        "bbox": [
+          -2,
+          309,
+          101,
+          126
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_36",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.7151564359664917,
+        "bbox": [
+          120,
+          130,
+          446,
+          314
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.6811240315437317,
+        "bbox": [
+          591,
+          206,
+          203,
+          235
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.4324515461921692,
+        "bbox": [
+          25,
+          338,
+          43,
+          89
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.41757073998451233,
+        "bbox": [
+          3,
+          323,
+          94,
+          124
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_37",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.7626054286956787,
+        "bbox": [
+          128,
+          138,
+          433,
+          301
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.680257260799408,
+        "bbox": [
+          591,
+          209,
+          202,
+          232
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.43635889887809753,
+        "bbox": [
+          26,
+          339,
+          42,
+          88
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.4093593955039978,
+        "bbox": [
+          2,
+          324,
+          93,
+          121
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_38",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.7000258564949036,
+        "bbox": [
+          592,
+          213,
+          201,
+          225
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.6436563730239868,
+        "bbox": [
+          122,
+          130,
+          451,
+          313
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.42241644859313965,
+        "bbox": [
+          26,
+          339,
+          42,
+          88
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.39035606384277344,
+        "bbox": [
+          2,
+          324,
+          94,
+          121
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_39",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.7061179876327515,
+        "bbox": [
+          593,
+          213,
+          201,
+          226
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.6741130948066711,
+        "bbox": [
+          122,
+          131,
+          451,
+          312
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.4450330436229706,
+        "bbox": [
+          26,
+          338,
+          42,
+          89
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.41091683506965637,
+        "bbox": [
+          2,
+          325,
+          93,
+          120
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.3452064096927643,
+        "bbox": [
+          16,
+          348,
+          47,
+          45
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_40",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.7122814059257507,
+        "bbox": [
+          592,
+          211,
+          201,
+          229
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.6459980010986328,
+        "bbox": [
+          123,
+          131,
+          447,
+          311
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.4323728382587433,
+        "bbox": [
+          26,
+          338,
+          41,
+          90
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.40097007155418396,
+        "bbox": [
+          0,
+          311,
+          99,
+          121
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_41",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.7420070171356201,
+        "bbox": [
+          593,
+          211,
+          201,
+          227
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.6422349810600281,
+        "bbox": [
+          124,
+          133,
+          447,
+          307
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.43573158979415894,
+        "bbox": [
+          26,
+          338,
+          41,
+          89
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.4084777534008026,
+        "bbox": [
+          2,
+          324,
+          93,
+          121
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_42",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.7697346210479736,
+        "bbox": [
+          591,
+          210,
+          205,
+          228
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.6258737444877625,
+        "bbox": [
+          122,
+          128,
+          447,
+          316
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.5040065050125122,
+        "bbox": [
+          26,
+          338,
+          42,
+          90
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.4657277762889862,
+        "bbox": [
+          4,
+          324,
+          92,
+          122
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_43",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.7897557020187378,
+        "bbox": [
+          592,
+          210,
+          203,
+          230
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.6272653937339783,
+        "bbox": [
+          119,
+          125,
+          455,
+          322
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.49288251996040344,
+        "bbox": [
+          26,
+          339,
+          42,
+          90
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.47754207253456116,
+        "bbox": [
+          1,
+          325,
+          95,
+          120
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_44",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.7836905121803284,
+        "bbox": [
+          592,
+          209,
+          203,
+          231
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.6061611175537109,
+        "bbox": [
+          116,
+          119,
+          460,
+          331
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.48537033796310425,
+        "bbox": [
+          26,
+          338,
+          42,
+          91
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.4623149335384369,
+        "bbox": [
+          2,
+          324,
+          95,
+          122
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_45",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.7741273641586304,
+        "bbox": [
+          592,
+          209,
+          203,
+          232
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.5718459486961365,
+        "bbox": [
+          110,
+          124,
+          468,
+          327
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.49123841524124146,
+        "bbox": [
+          26,
+          339,
+          42,
+          89
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.45322319865226746,
+        "bbox": [
+          1,
+          325,
+          97,
+          120
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_46",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.7251814007759094,
+        "bbox": [
+          593,
+          211,
+          201,
+          230
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.5942620038986206,
+        "bbox": [
+          114,
+          126,
+          452,
+          321
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.4497336149215698,
+        "bbox": [
+          26,
+          339,
+          43,
+          89
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.4092429578304291,
+        "bbox": [
+          2,
+          324,
+          97,
+          123
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_47",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.7428321838378906,
+        "bbox": [
+          593,
+          211,
+          201,
+          228
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.6731323003768921,
+        "bbox": [
+          103,
+          132,
+          469,
+          316
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.49955207109451294,
+        "bbox": [
+          27,
+          339,
+          42,
+          90
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.4437350630760193,
+        "bbox": [
+          2,
+          322,
+          97,
+          125
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_48",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.7509905099868774,
+        "bbox": [
+          593,
+          209,
+          202,
+          231
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.6888578534126282,
+        "bbox": [
+          105,
+          130,
+          465,
+          317
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.5165684223175049,
+        "bbox": [
+          27,
+          339,
+          42,
+          90
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.44413435459136963,
+        "bbox": [
+          2,
+          323,
+          97,
+          123
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_49",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.7141680121421814,
+        "bbox": [
+          591,
+          209,
+          203,
+          231
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.6809895634651184,
+        "bbox": [
+          106,
+          132,
+          466,
+          316
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.47487619519233704,
+        "bbox": [
+          25,
+          338,
+          43,
+          90
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.46994921565055847,
+        "bbox": [
+          -3,
+          305,
+          104,
+          131
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_50",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.6927381157875061,
+        "bbox": [
+          592,
+          209,
+          201,
+          232
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.6445922255516052,
+        "bbox": [
+          110,
+          135,
+          461,
+          309
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.5150367021560669,
+        "bbox": [
+          -3,
+          305,
+          104,
+          132
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.46794751286506653,
+        "bbox": [
+          24,
+          338,
+          44,
+          90
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_51",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.7258179187774658,
+        "bbox": [
+          592,
+          208,
+          201,
+          232
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.7026257514953613,
+        "bbox": [
+          113,
+          140,
+          454,
+          303
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.5169546604156494,
+        "bbox": [
+          -3,
+          305,
+          104,
+          132
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.47814664244651794,
+        "bbox": [
+          24,
+          338,
+          44,
+          90
+        ]
+      }
+    ]
+  },
+  {
+    "source": "webcam_frame_52",
+    "detections": [
+      {
+        "class": "person",
+        "confidence": 0.7487481832504272,
+        "bbox": [
+          591,
+          208,
+          204,
+          234
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.6879115700721741,
+        "bbox": [
+          114,
+          130,
+          447,
+          317
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.5283841490745544,
+        "bbox": [
+          -4,
+          303,
+          104,
+          136
+        ]
+      },
+      {
+        "class": "person",
+        "confidence": 0.4164280295372009,
+        "bbox": [
+          24,
+          337,
+          44,
+          92
+        ]
+      }
+    ]
+  }
+]
