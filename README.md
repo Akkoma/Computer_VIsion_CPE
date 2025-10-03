@@ -1,6 +1,14 @@
 # G5_DEGIRONDE_ALIX
 
+https://github.com/spmallick/learnopencv/tree/master/AugmentedRealityWithArucoMarkers
 
+https://github.com/spmallick/learnopencv/tree/master/Facial-Emotion-Recognition
+
+https://github.com/spmallick/learnopencv/tree/master/Posture-analysis-system-using-MediaPipe-Pose
+
+https://www.geeksforgeeks.org/python/text-detection-and-extraction-using-opencv-and-ocr/
+
+https://encord.com/blog/realtime-text-recognition-with-tesseract-using-opencv/
 
 ## Getting started
 
