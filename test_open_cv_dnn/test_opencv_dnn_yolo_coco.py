@@ -104,9 +104,6 @@ def detect_and_display(image, source_name=None, json_results=None, bbox_dir=None
             "detections": detections
         })
 
-# Mode webcam ou image
-
-
 # --- JSON results container ---
 json_results = [] if args.json_output else None
 
@@ -117,7 +114,7 @@ bbox_paths = [] if bbox_dir else None
 if bbox_dir:
     os.makedirs(bbox_dir, exist_ok=True)
 
-
+# Mode webcam ou image
 if args.webcam:
     # --- Mode webcam ---
     cap = cv2.VideoCapture(0)
@@ -135,25 +132,21 @@ if args.webcam:
         frame_idx += 1
         if cv2.waitKey(1) & 0xFF == ord('q'):
             break
-    cap.release()
-    cv2.destroyAllWindows()
-    # Sauvegarde du JSON si demandé
-    if args.json_output:
-        with open(args.json_output, 'w') as jf:
-            json.dump(json_results, jf, indent=2)
 else:
-    # --- Mode image ---
-    image = cv2.imread(args.image)
-    if image is None:
-        print(f"Erreur: Impossible de charger l'image {args.image}")
-        sys.exit(1)
-    detect_and_display(image, source_name=args.image, json_results=json_results, bbox_dir=bbox_dir, bbox_counter=bbox_counter, bbox_paths=bbox_paths)
-    cv2.waitKey(0)
-    cv2.destroyAllWindows()
-    # Sauvegarde du JSON si demandé
-    if args.json_output:
-        with open(args.json_output, 'w') as jf:
-            json.dump(json_results, jf, indent=2)
+        # --- Mode image ---
+        image = cv2.imread(args.image)
+        if image is None:
+            print(f"Erreur: Impossible de charger l'image {args.image}")
+            sys.exit(1)
+
+            detect_and_display(image, source_name=args.image, json_results=json_results, bbox_dir=bbox_dir, bbox_counter=bbox_counter, bbox_paths=bbox_paths)
+
+cv2.waitKey(0)
+cv2.destroyAllWindows()
+
+if args.json_output:
+    with open(args.json_output, 'w') as jf:
+        json.dump(json_results, jf, indent=2)
 
 # --- Génération de la mosaïque à partir des crops ---
 if args.mosaic_output and bbox_paths and len(bbox_paths) > 0:
