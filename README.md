@@ -1,93 +1,183 @@
-# G5_DEGIRONDE_ALIX
+# TP1
 
+## Cascade de Haar: prise en main
 
-
-## Getting started
-
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://gitlab.com/cpelyon/rob/5eti-2025-2026/vision/sujet_1_app_vision/g5_degironde_alix.git
-git branch -M main
-git push -uf origin main
+```bash
+cd cascade_haar
+python .\face_detection_test.py .\ABBA.png ..\xml\face.xml
 ```
 
-## Integrate with your tools
+### Cascade de haar
 
-- [ ] [Set up project integrations](https://gitlab.com/cpelyon/rob/5eti-2025-2026/vision/sujet_1_app_vision/g5_degironde_alix/-/settings/integrations)
+Les cascades de Haar sont une méthode de détection d’objets (ex. visages).
+Elles utilisent des Haar features (contrastes entre zones claires et sombres) pour caractériser un objet.
+Grâce à l’image intégrale, ces features sont calculées très rapidement.
+Une cascade de classifieurs est ensuite appliquée : chaque étape filtre les zones négatives, ne gardant que les régions prometteuses.
+Cela rend la détection rapide mais sensible aux variations d’éclairage, de pose ou d’occlusion.
+Aujourd’hui, elles sont surtout d’intérêt pédagogique, remplacées par des méthodes basées sur les réseaux de neurones.
 
-## Collaborate with your team
+### Code et configuration
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+```python
+# Create the haar cascade
+faceCascade = cv2.CascadeClassifier(cascPath)
+if faceCascade.empty():
+    logging.error("Failed to load cascade classifier.")
+    sys.exit(1)
+else:
+    logging.info("Cascade classifier loaded successfully.")
+```
 
-## Test and Deploy
+On importe le classifieur `face.xml`, ce classifieur utilise le principe de la cascade de haar pour reconnaître des visages.
 
-Use the built-in continuous integration in GitLab.
+```python
+faces = faceCascade.detectMultiScale(
+    gray,
+    scaleFactor=1.1,
+    minNeighbors=5,
+    minSize=(30, 30),
+)
+```
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+Après avoir passé l'image dans un filtre gris pour n'avoir plus que des nuances allant du blanc au noir, on y applique notre classifieur avec nos paramètres.
 
-***
+`faces` continent alors les coordonnées des boîtes contenant les visages:
 
-# Editing this README
+### Exemples
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+Visage en rotation:
 
-## Suggestions for a good README
+![rotation visage](/image_gif_readme/1_a.png)
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+![rotation visage](/image_gif_readme/1_b.png)
 
-## Name
-Choose a self-explaining name for your project.
+![image genere par ia](/image_gif_readme/1_a.png)
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+dessin:
+![ebauche](/image_gif_readme/2_a.png)
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+![dessin](/image_gif_readme/2_b.png)
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+Paréidolie:
+![Paréidolie](/image_gif_readme/2_c.png)
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+![Paréidolie 2](/image_gif_readme/2_d.png)
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+visage avec lunette:
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+![lunette casquette](/image_gif_readme/3_a.png)
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+![lunette zoom](/image_gif_readme/3_b.png)
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+famille:
+![famille](/image_gif_readme/family.png)
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+Bizarre, sur la photo de famille, il y a des boîtes en plus mais pourquoi donc ?
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+### Parametres
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+On donne 3 paramètres a notre classifieur:
 
-## License
-For open source projects, say how it is licensed.
+- scaleFactor -> 1.1
+- minNeighbors -> 5
+- minSize -> (30,30)
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+Chaqu'un gère des choses différentes dans le traitement:
+
+- **minSize**
+Commencons par le paramètre minSize, minSize gère la taille de l'image, effectivement notre classifieur trouve des visages grâces a des rectangles d'une taille, si l'image est trop grande pour ces rectangles, le classifieur aura tendance a voir des visages la ou il n'y en pas.
+Ce qui est le cas pour la photo de famille, en augmentant le paramètre, on retrouve le bon nombre de visage:
+![famille](/image_gif_readme/family_min_size_300.png)
+
+Pour la suite, on a gardé exprès le mauvais paramètre, cela nous permet de mettre plus en lumière les différents paramètres.
+
+- **scaleFactor**
+
+scaleFactor est le facteur de réduction de l'image à chaque itération du classifieurs, par exemple, a 1.1 l'image sera réduite de 1.1 à chaque étape. Plus il est petit, plus on est précis mais plus on est lent, et inversement.
+
+scaleFactor = 1.01
+![famille](/image_gif_readme/family_scale_1_01.png)
+45 visages 21 secondes (45 car l'image est trop grande)
+
+scaleFactor = 1.5
+![famille](/image_gif_readme/family_scale_1_5.png)
+5 visages en 0.6 secondes
+
+scaleFactor = 1.99
+![famille](/image_gif_readme/family_scale_1_99.png)
+1 visage
+
+- **minNeighbors**
+
+minNeighbors est le paramètre gérant le nombre minimum de rectangles voisins requis pour qu’un objet soit retenu comme détecté. Plus il est grand plus la détection est stricte et inversement.
+
+minNeighbors = 2
+![famille](/image_gif_readme/family_min_nei_2.png)
+16 visages
+
+minNeighbors = 7
+![famille](/image_gif_readme/family_min_nei_7.png)
+9 visages
+minNeighbors = 50
+![famille](/image_gif_readme/family_min_nei_50.png)
+1 visages
+
+## Cascade de Haar: traitements en temps réel via OpenCV
+
+```bash
+cd face_detection
+python .\face_detection_cam.py ..\xml\face.xml
+```
+
+En modifiant le code pour utilisé une webcam à la place d'une image, à l'interieur d'une boucle while, on peut appliquer en direct notre classifieur sur la capture de la webcam:
+
+```python
+logging.info("Opening webcam...")
+cap = cv2.VideoCapture(0)
+
+if not cap.isOpened():
+    logging.error("Error: Could not open webcam.")
+    exit()
+else:
+    logging.info("Webcam opened successfully.")
+
+frame_count = 0
+while True:
+    ret, frame = cap.read()
+```
+
+![face detection](/image_gif_readme/face_detection.png)
+
+![julien doré](/image_gif_readme/face_detection_with_julien.gif)
+
+Il est possible de faire un screen de la boîte et de l'enregistrer:
+
+```python
+# If faces are detected, save individual face screenshots
+    if len(faces) > 0:
+        current_time = datetime.now()
+        date_string = current_time.strftime("%Y%m%d_%H%M")
+        
+        for idx, (x, y, w, h) in enumerate(faces, 1):
+            # Draw rectangle on the main frame
+            cv2.rectangle(frame, (x, y), (x + w, y + h), (0, 255, 0), 2)
+            
+            # Extract face ROI (Region of Interest)
+            face_roi = frame[y:y+h, x:x+w]
+            
+            # Generate filename with date, time and face number
+            filename = f"detection_{date_string}_{idx}.jpg"
+            filepath = os.path.join(output_dir, filename)
+            
+            # Save the face screenshot
+            cv2.imwrite(filepath, face_roi)
+            logging.info(f"Saved face detection: {filename}")
+```
+
+exemple: detection_20251003_2137_1.jpg
+![face detection](/face_detection\face_detections\detection_20251003_2137_1.jpg)
+
+## Information sur Création d'un classifieur
+
+Lors de ce tp plusieurs questions ont été posées a ChatGPT, voici [un des chat](https://chatgpt.com/share/68d1499b-0e94-8007-b6a9-03859c1eb036
+), avec une dernière question sur l'utilité et comment modifier le classifieur.
