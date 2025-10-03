@@ -11,7 +11,7 @@ Il est recommandé de travailler dans un environnement virtuel.
 # Creation initiale  du virtual env
 python -m venv venv_vision2025
 # Activation du virtual env, a refaire a chaque ouverture d'un terminal
-source venv_vision2054/bin/activate
+source venv_vision2025/bin/activate
 #installation des requirements (à faire une fois avec le virtual env activé)
 pip install -r requirements.txt
 ```
