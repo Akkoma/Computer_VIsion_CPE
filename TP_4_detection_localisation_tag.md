@@ -462,3 +462,7 @@ python tag_test.py
 - **Documentation ArUco** : [OpenCV ArUco Module](https://docs.opencv.org/4.x/d9/d6a/group__aruco.html)
 - **Générateur de marqueurs** : [ArUco Marker Generator](https://chev.me/arucogen/)
 - **Applications AR** : Exemples d'intégration temps réel
+
+### Readme
+
+- [Readme](README.md)

@@ -378,3 +378,7 @@ python test_opencv_dnn_yolo_coco.py --image horses.jpg
 # Test modèle personnalisé  
 python opencv_onxx_example.py --model model.onnx --img test_image.jpg
 ```
+
+### Readme
+
+- [Readme](README.md)

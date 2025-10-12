@@ -491,3 +491,7 @@ Les cascades de Haar, bien qu'obsolètes pour les applications de pointe, resten
 ### Outils complémentaires
 
 - **ChatGPT** : [Session de questions sur les cascades de Haar](https://chatgpt.com/share/68d1499b-0e94-8007-b6a9-03859c1eb036)
+
+### Readme
+
+- [Readme](README.md)

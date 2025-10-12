@@ -448,4 +448,8 @@ Les applications développées dans ce TP couvrent plusieurs domaines clés :
 - Outils d'accessibilité numérique
 - Robotique de service et d'assistance
 - Véhicules autonomes et navigation
-- Industrie 4.0 et contrôle qualité
+- Industrie 4.0 et contrôle quali
+
+### Readme
+
+- [Readme](README.md)
