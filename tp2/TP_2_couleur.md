@@ -2,7 +2,7 @@
 
 ## Compte rendu de TP - Vision par Ordinateur
 
-**Auteur** : Alix de Gironde  
+**Auteur** : Alix Degironde  
 **Date** : Octobre 2025  
 **Sujet** : Développement d'un système de tracking de balles colorées pour applications de contrôle de drones
 

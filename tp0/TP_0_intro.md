@@ -348,6 +348,69 @@ Les techniques implémentées constituent une base solide pour des projets plus 
 
 ---
 
+## Applications en robotique et vision par ordinateur
+
+### Panorama des solutions techniques
+
+Ce TP s'inscrit dans un contexte plus large d'applications de vision par ordinateur pour la robotique. Le tableau suivant présente un aperçu des principales solutions techniques disponibles selon différents besoins :
+
+| Application | Besoins | Exemple Librairie/Outil | Entrées | Sorties | Performance | Usage typique | Liens |
+|-------------|--------------|----------|---------|---------|-------------|---------------|---------------|
+| **2. Suivi d'objets/personnes** | Body Posture Detection and Alert System using MediaPipe | Posture-analysis (MediaPipe Pose + OpenCV) | Vidéo | Angles, alertes posture | 20–30 FPS CPU / Temps réel GPU | Santé, ergonomie | [Github](https://github.com/spmallick/learnopencv/tree/master/Posture-analysis-system-using-MediaPipe-Pose) |
+| **5. Navigation visuelle** | Building Autonomous Vehicle in Carla: Path Following with PID Control & ROS 2 | OpenCV, ROS2, Path Following, cartographie | Waypoints, position véhicule | Commandes de contrôle | Temps réel (10-50 Hz) | Véhicules autonomes | [Github](https://github.com/spmallick/learnopencv/tree/master/Building_Autonomous_Vehicle_in_Carla_Path_Following_with_PID_Control_ROS2) |
+| **7. Reconnaissance d'activités** | Playing Chrome’s T-Rex Game with Facial Gestures | OpenCV with a Caffee model Détection de gestes | Caméra | Commandes clavier | 15-25 FPS CPU, Temps réel GPU | Interfaces gestuelles | [Github](https://github.com/spmallick/learnopencv/tree/master/Playing-Chrome-TRex-Game-with-Facial-Gestures)  |
+| **8. Lecture et interprétation de texte** | OCR, Tesseract | Reconnaissance de codes | Images/vidéo | Texte décodé | Temps réel | Logistique, tri automatique | [Github](https://github.com/tesseract-ocr/tesseract) |
+| **9. Reconnaissance de scènes** | CNN, classification globale | Places365 CNN Analyse d'environnement | Images | Classes de scènes | 30-100 ms/image | Navigation, surveillance | [Github](https://github.com/CSAILVision/places365) |
+| **11. Reconnaissance/suivi de visages** | Face Recognition with OpenCV | OpenCV,algorithms (Eigenfaces / Fisherfaces) Émotions faciales | Images/vidéo | Identifiants, émotions | 15-30 FPS CPU,Temps réel GPU | Sécurité, interfaces | [Open documentation](https://docs.opencv.org/4.x/da/d60/tutorial_face_main.html) |
+| **13. Interaction homme-machine** | Reconnaissance d'émotions faciales | Modèle SSD RFB-320 (Caffe) Interfaces naturelles | Images/vidéo | Émotions, expressions | Temps réel | Robotique de service | [Github](https://docs.opencv.org/4.x/da/d60/tutorial_face_main.html) |
+| **14. Autres idées** |Détection anomalies industrielles | OpenCV Contrôle qualité industriel | Images | Cartes d'alertes | 15-30 FPS CPU (sur des résolutions modestes) / Temps réel GPU possible | Industrie 4.0 | [Learn Open CV](https://learnopencv.com/edge-detection-using-opencv/) |
+
+### Positionnement de nos applications TP0
+
+Les applications développées dans ce TP couvrent plusieurs domaines clés :
+
+1. **Analyse posturale** → Applications de **suivi d'objets/personnes**
+   - Utilisation de MediaPipe pour la détection de poses
+   - Performance temps réel adaptée aux applications de santé
+   - Extension possible vers la robotique d'assistance
+
+2. **Reconnaissance d'émotions** → **Reconnaissance/suivi de visages**
+   - Pipeline complet de détection et classification
+   - Applications en robotique sociale et interfaces adaptatives
+   - Base pour des systèmes d'interaction plus complexes
+
+3. **OCR en temps réel** → **Lecture et interprétation de texte**
+   - Intégration de Tesseract pour applications industrielles
+   - Potentiel pour la robotique logistique et de tri
+   - Foundation pour des systèmes de navigation par signalétique
+
+4. **Détection de contours** → Préprocessing pour **détection d'anomalies**
+   - Techniques fondamentales pour l'analyse d'images
+   - Base pour des applications de contrôle qualité
+   - Support pour la navigation et l'évitement d'obstacles
+
+### Évolutions possibles vers la robotique
+
+**Intégration ROS (Robot Operating System)** :
+
+- Transformation des scripts en nœuds ROS
+- Communication temps réel entre modules
+- Déploiement sur plateformes robotiques
+
+**Applications embarquées** :
+
+- Optimisation pour processeurs ARM/GPU embarqués
+- Réduction de la latence pour applications critiques
+- Intégration avec capteurs multiples (LiDAR, IMU)
+
+**Intelligence décisionnelle** :
+
+- Fusion des données de vision avec autres capteurs
+- Prise de décision autonome basée sur l'analyse visuelle
+- Apprentissage adaptatif selon l'environnement
+
+---
+
 ## Ressources et références
 
 ### Documentation technique
@@ -355,12 +418,14 @@ Les techniques implémentées constituent une base solide pour des projets plus 
 - [OpenCV Documentation](https://docs.opencv.org/)
 - [MediaPipe Solutions](https://mediapipe.dev/)
 - [Tesseract OCR](https://tesseract-ocr.github.io/)
+- [ROS 2 Documentation](https://docs.ros.org/en/foxy/)
 
 ### Modèles et datasets
 
 - [ONNX Model Zoo](https://github.com/onnx/models)
 - [MediaPipe Models](https://mediapipe.dev/solutions/models)
 - [Face Detection Models](https://github.com/yeephycho/RFB_SSD)
+- [Robotics Datasets](https://www.kaggle.com/datasets?search=robotics)
 
 ### Exemples d'usage
 
@@ -368,3 +433,6 @@ Les techniques implémentées constituent une base solide pour des projets plus 
 - Systèmes de surveillance intelligente
 - Interfaces homme-machine adaptatives
 - Outils d'accessibilité numérique
+- Robotique de service et d'assistance
+- Véhicules autonomes et navigation
+- Industrie 4.0 et contrôle qualité

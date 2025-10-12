@@ -2,7 +2,7 @@
 
 ## Compte rendu de TP - Vision par Ordinateur
 
-**Auteur** : Alix de Gironde  
+**Auteur** : Alix Degironde 
 **Date** : Octobre 2025  
 **Sujet** : Prise en main d'OpenCV et détection de visages par cascades de Haar
 
