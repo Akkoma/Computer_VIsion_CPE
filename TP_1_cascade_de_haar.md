@@ -91,7 +91,7 @@ Chaqu'un gère des choses différentes dans le traitement:
 Commencons par le paramètre minSize, minSize gère la taille de l'image, effectivement notre classifieur trouve des visages grâces a des rectangles d'une taille, si l'image est trop grande pour ces rectangles, le classifieur aura tendance a voir des visages la ou il n'y en pas.
 Ce qui est le cas pour la photo de famille, en augmentant le paramètre, on retrouve le bon nombre de visage:
 
-![famille](/image_gif_readme/family_min_size_300.png)
+![famille](/tp1/image_gif_readme/family_min_size_300.png)
 
 Pour la suite, on a gardé exprès le mauvais paramètre, cela nous permet de mettre plus en lumière les différents paramètres.
 
@@ -102,12 +102,14 @@ scaleFactor est le facteur de réduction de l'image à chaque itération du clas
 scaleFactor = 1.01
 
 ![famille](/tp1/image_gif_readme/family_scale_1_01.png)
-45 visages 21 secondes (45 car l'image est trop grande)
+
+*45 visages 21 secondes (45 car l'image est trop grande)*
 
 scaleFactor = 1.5
 
 ![famille](/tp1/image_gif_readme/family_scale_1_5.png)
-5 visages en 0.6 secondes
+
+*5 visages en 0.6 secondes*
 
 scaleFactor = 1.99
 
@@ -121,17 +123,20 @@ minNeighbors est le paramètre gérant le nombre minimum de rectangles voisins r
 minNeighbors = 2
 
 ![famille](/tp1/image_gif_readme/family_min_nei_2.png)
-16 visages
+
+*16 visages*
 
 minNeighbors = 7
 
 ![famille](/tp1/image_gif_readme/family_min_nei_7.png)
-9 visages
+
+*9 visages*
 
 minNeighbors = 50
 
 ![famille](/tp1/image_gif_readme/family_min_nei_50.png)
-1 visages
+
+*1 visages*
 
 ## Cascade de Haar: traitements en temps réel via OpenCV
 
