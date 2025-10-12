@@ -176,7 +176,7 @@ cv.aruco.drawDetectedMarkers(frame, markerCorners, markerIds)
 
 **Résultat** :
 
-![tag_recognition](tag_image/tag_recognition.gif)
+![tag_recognition](/tp4/tag_image/tag_recognition.gif)
 
 **Caractéristiques** :
 
@@ -197,7 +197,7 @@ cv.aruco.drawDetectedMarkers(frame, markerCorners, markerIds)
 
 **Résultat** :
 
-![tag_realite_augmente](tag_image/tag_realite_augmente.gif)
+![tag_realite_augmente](/tp4/tag_image/tag_realite_augmente.gif)
 
 ### 3. Réalité augmentée - Quatre marqueurs
 
@@ -260,7 +260,7 @@ if len(marker_positions) == 4:
 
 **Résultat** :
 
-![reality_augmented](tag_image/reality_augmented.gif)
+![reality_augmented](/tp4/tag_image/reality_augmented.gif)
 
 **Avantages de cette approche** :
 

@@ -2,7 +2,7 @@
 
 ## Compte rendu de TP - Vision par Ordinateur
 
-**Auteur** : Alix Degironde 
+**Auteur** : Alix Degironde
 **Date** : Octobre 2025  
 **Sujet** : Prise en main d'OpenCV et détection de visages par cascades de Haar
 
@@ -152,8 +152,8 @@ Le fichier `face.xml` contient :
 
 | Paramètre | Résultat | Observation |
 |-----------|----------|-------------|
-| `minSize=(30,30)` | ![famille](image_gif_readme/family.png) | Nombreux faux positifs |
-| `minSize=(300,300)` | ![famille corrigée](image_gif_readme/family_min_size_300.png) | Détection correcte |
+| `minSize=(30,30)` | ![famille](/tp1/image_gif_readme/family.png) | Nombreux faux positifs (10 visages) |
+| `minSize=(300,300)` | ![famille corrigée](/tp1/image_gif_readme/family_min_size_300.png) | Détection correcte (7 visages) |
 
 **Conclusion** : `minSize` doit être adapté à la taille attendue des visages dans l'image.
 
@@ -165,9 +165,9 @@ Le fichier `face.xml` contient :
 
 | `scaleFactor` | Visages détectés | Temps d'exécution | Image |
 |---------------|------------------|-------------------|--------|
-| 1.01 | 45 | 21 secondes | ![scale 1.01](image_gif_readme/family_scale_1_01.png) |
-| 1.5 | 5 | 0.6 secondes | ![scale 1.5](image_gif_readme/family_scale_1_5.png) |
-| 1.99 | 1 | < 0.1 seconde | ![scale 1.99](image_gif_readme/family_scale_1_99.png) |
+| 1.01 | 45 | 21 secondes | ![scale 1.01](/tp1/image_gif_readme/family_scale_1_01.png) |
+| 1.5 | 5 | 0.6 secondes | ![scale 1.5](/tp1/image_gif_readme/family_scale_1_5.png) |
+| 1.99 | 1 | < 0.1 seconde | ![scale 1.99](/tp1/image_gif_readme/family_scale_1_99.png) |
 
 **Observations** :
 
@@ -183,9 +183,9 @@ Le fichier `face.xml` contient :
 
 | `minNeighbors` | Visages détectés | Image |
 |----------------|------------------|--------|
-| 2 | 16 | ![neighbors 2](image_gif_readme/family_min_nei_2.png) |
-| 7 | 9 | ![neighbors 7](image_gif_readme/family_min_nei_7.png) |
-| 50 | 1 | ![neighbors 50](image_gif_readme/family_min_nei_50.png) |
+| 2 | 16 | ![neighbors 2](/tp1/image_gif_readme/family_min_nei_2.png) |
+| 7 | 9 | ![neighbors 7](/tp1/image_gif_readme/family_min_nei_7.png) |
+| 50 | 1 | ![neighbors 50](/tp1/image_gif_readme/family_min_nei_50.png) |
 
 **Conclusion** : Valeur optimale entre 3-7 selon la tolérance aux faux positifs/négatifs.
 
@@ -199,37 +199,36 @@ Le fichier `face.xml` contient :
 
 | Test | Image | Résultat |
 |------|-------|----------|
-| Face frontale | ![frontal](image_gif_readme/1_a.png) | ✅ Détection correcte |
-| Rotation légère | ![rotation](image_gif_readme/1_b.png) | ✅ Détection maintenue |
-| Profil | ![profil](image_gif_readme/1_c.png) | ❌ Non détecté |
+| Face frontale | ![frontal](/tp1/image_gif_readme/1_a.png) | ✅ Détection correcte |
+| Rotation légère (dessin) | ![rotation](/tp1/image_gif_readme/1_b.png) | ✅ Détection maintenue |
+| Visage déforme (image générée par IA) | ![profil](/tp1/image_gif_readme/1_c.png) | ❌ Non détecté |
 
 **2. Accessoires et occlusions** :
 
 | Test | Image | Résultat |
 |------|-------|----------|
-| Lunettes + casquette | ![accessoires](image_gif_readme/3_a.png) | ⚠️ Détection partielle |
-| Zoom sur lunettes | ![lunettes zoom](image_gif_readme/3_b.png) | ✅ Détection correcte |
+| Lunettes + casquette | ![accessoires](/tp1/image_gif_readme/3_a.png) | ❌ Non détecté |
+| Zoom sur lunettes | ![lunettes zoom](/tp1/image_gif_readme/3_b.png) | ❌ Non détecté |
 
 **3. Dessins et représentations** :
 
 | Test | Image | Résultat |
 |------|-------|----------|
-| Croquis simple | ![croquis](image_gif_readme/2_a.png) | ✅ Détecté |
-| Dessin détaillé | ![dessin](image_gif_readme/2_b.png) | ✅ Détecté |
+| Croquis simple | ![croquis](/tp1/image_gif_readme/2_a.png) | ❌ Non détecté |
+| Dessin détaillé | ![dessin](/tp1/image_gif_readme/2_b.png) | ❌ Non détecté |
 
 **4. Paréidolies (objets ressemblant à des visages)** :
 
 | Test | Image | Résultat |
 |------|-------|----------|
-| Objets divers | ![paréidolie 1](image_gif_readme/2_c.png) | ❌ Faux positifs |
-| Motifs | ![paréidolie 2](image_gif_readme/2_d.png) | ❌ Faux positifs |
+| Objets divers | ![paréidolie 1](/tp1/image_gif_readme/2_c.png) | ❌ Non détecté |
+| Motifs | ![paréidolie 2](/tp1/image_gif_readme/2_d.png) | ❌ Non détecté |
 
 ### Limitations identifiées
 
 1. **Sensibilité à l'orientation** : Mauvaise performance sur les profils
-2. **Faux positifs** : Détection d'objets ressemblant à des visages
-3. **Occlusions** : Difficultés avec accessoires couvrants
-4. **Conditions d'éclairage** : Performance dégradée en faible luminosité
+2. **Occlusions** : Difficultés avec accessoires couvrants
+3. **Conditions d'éclairage** : Performance dégradée en faible luminosité
 
 ---
 
@@ -259,6 +258,7 @@ while True:
 3. **Interface utilisateur** : Sortie propre avec 'q'
 
 **Utilisation** :
+
 ```bash
 cd face_detection
 python face_detection_cam.py ../xml/face.xml
@@ -269,10 +269,12 @@ python face_detection_cam.py ../xml/face.xml
 **Fonctionnalité développée** : Sauvegarde automatique des visages détectés
 
 **Format de nommage** : `detection_YYYYMMDD_HHMM_N.jpg`
+
 - `YYYYMMDD_HHMM` : Date et heure de détection
 - `N` : Numéro de visage (1 à N si plusieurs détectés)
 
 **Code de sauvegarde** :
+
 ```python
 if len(faces) > 0:
     current_time = datetime.now()
@@ -292,6 +294,7 @@ if len(faces) > 0:
 ```
 
 **Exemples de sauvegardes** :
+
 - `detection_20251003_2137_1.jpg`
 - `detection_20251003_2138_1.jpg`  
 - `detection_20251003_2139_1.jpg`
@@ -300,11 +303,12 @@ if len(faces) > 0:
 
 **Démonstrations visuelles** :
 
-![Détection webcam statique](image_gif_readme/face_detection.png)
+![Détection webcam statique](/tp1/image_gif_readme/face_detection.png)
 
-![Détection webcam dynamique](image_gif_readme/face_detection_with_julien.gif)
+![Détection webcam dynamique](/tp1/image_gif_readme/face_detection_with_julien.gif)
 
 **Observations** :
+
 - **Performance temps réel** : ~15-30 FPS selon la résolution
 - **Stabilité** : Détection cohérente sur visages frontaux bien éclairés
 - **Réactivité** : Adaptation rapide aux mouvements
@@ -356,12 +360,14 @@ pip install opencv-python numpy
 ### Exécution des scripts
 
 **1. Détection sur image statique** :
+
 ```bash
 cd cascade_haar
 python face_detection_test.py ABBA.png ../xml/face.xml
 ```
 
 **2. Détection temps réel webcam** :
+
 ```bash
 cd face_detection
 python face_detection_cam.py ../xml/face.xml
@@ -371,6 +377,7 @@ python face_detection_cam.py ../xml/face.xml
 ### Gestion de multiples caméras
 
 Pour choisir une caméra spécifique :
+
 ```python
 cap = cv2.VideoCapture(0)  # Caméra par défaut
 cap = cv2.VideoCapture(1)  # Deuxième caméra si disponible
@@ -385,7 +392,7 @@ cap = cv2.VideoCapture(1)  # Deuxième caméra si disponible
 | Critère | Performance | Commentaire |
 |---------|-------------|-------------|
 | **Visages frontaux** | ⭐⭐⭐⭐⭐ | Excellente détection |
-| **Visages de profil** | ⭐⭐ | Très limitée |
+| **Visages de profil** | ⭐ | Très limitée |
 | **Conditions d'éclairage** | ⭐⭐⭐ | Sensible aux variations |
 | **Vitesse d'exécution** | ⭐⭐⭐⭐⭐ | Temps réel fluide |
 | **Faux positifs** | ⭐⭐⭐ | Dépendant des paramètres |
@@ -401,12 +408,14 @@ cap = cv2.VideoCapture(1)  # Deuxième caméra si disponible
 ### Limitations et perspectives
 
 **Limitations actuelles** :
+
 - Sensibilité aux variations de pose (profil)
 - Performance dégradée en faible éclairage
 - Faux positifs sur objets ressemblant à des visages
 - Pas d'identification des personnes
 
 **Perspectives d'amélioration** :
+
 - Combinaison de plusieurs cascades (face + profil)
 - Préprocessing adaptatif de l'image
 - Post-processing pour filtrer les faux positifs
@@ -452,6 +461,7 @@ Ce TP a permis de :
 ### ✅ **Perspectives d'évolution**
 
 Les cascades de Haar, bien qu'obsolètes pour les applications de pointe, restent **excellentes pour l'apprentissage** des concepts fondamentaux de la vision par ordinateur. Elles constituent une base solide pour comprendre :
+
 - Les défis de la détection d'objets
 - L'importance du paramétrage
 - Les compromis vitesse/précision
@@ -464,15 +474,18 @@ Les cascades de Haar, bien qu'obsolètes pour les applications de pointe, resten
 ## Ressources et références
 
 ### Documentation technique
+
 - [OpenCV Face Detection Tutorial](https://docs.opencv.org/3.1.0/d7/d8b/tutorial_py_face_detection.html)
 - [Real Python Face Recognition Guide](https://realpython.com/blog/python/face-recognition-with-python/)
 - [Haar Cascade Training Guide](https://coding-robin.de/2013/07/22/train-your-own-opencv-haar-classifier.html)
 
 ### Cascades pré-entraînées
+
 - [OpenCV Haar Cascades](https://github.com/opencv/opencv/tree/master/data/haarcascades)
 - [Community Haar Classifiers](https://github.com/mrnugget/opencv-haar-classifier-training/tree/master/trained_classifiers)
 
 ### Références académiques
+
 - Viola, P., & Jones, M. (2001). "Rapid object detection using a boosted cascade of simple features"
 - Lienhart, R., & Maydt, J. (2002). "An extended set of Haar-like features for rapid object detection"
 

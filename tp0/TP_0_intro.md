@@ -51,7 +51,7 @@ tp0/
 │   ├── ocr.py                            # OCR en temps réel (webcam)
 │   ├── ocr2.py                           # Version simplifiée OCR webcam
 │   └── requirements.txt                  # Dépendances
-└── README.md                      # Ce fichier
+└── TP_0_intro.md                  # Ce rapport de TP
 ```
 
 ---
@@ -95,6 +95,10 @@ else:
 - Suivi temporel des habitudes posturales
 - Génération de vidéo annotée
 
+**Exemple** :
+
+![example](/tp0/body_posture/body_posture.gif)
+
 ### 2. Détection de contours
 
 **Objectif** : Comparer différents algorithmes de détection de contours
@@ -131,6 +135,12 @@ laplacian = cv2.Laplacian(img, cv2.CV_64F)
 blur = cv2.GaussianBlur(img, (5, 5), 1.4)
 edges = cv2.Canny(blur, threshold1=100, threshold2=200)
 ```
+
+**Exemple** :
+
+![example](/tp0/edge_detection/edge_example.gif)
+
+![palet](/tp0/edge_detection/edge_palet.gif)
 
 **Observations** :
 
@@ -177,6 +187,10 @@ pred = emotion_dict[list(output[0]).index(max(output[0]))]
 - Détection temps réel (~10 FPS)
 - Précision correcte sur visages bien éclairés
 - Enregistrement automatique des résultats
+
+**Exemple** :
+
+![facial emotion](/tp0/Facial-Emotion-Recognition/emotion_recognition.gif)
 
 ### 4. Reconnaissance optique de caractères (OCR)
 

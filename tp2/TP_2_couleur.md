@@ -96,10 +96,10 @@ python balls_tracker_tracking.py 0 blue            # Webcam, balle bleue
 
 **Résultats visuels** :
 
-![Tracking balle jaune](gif/color_ball_yellow.gif)
-![Tracking balle bleue](gif/color_ball_blue.gif)
-![Tracking balle rose](gif/color_ball_pink.gif)
-![Tracking balle verte](gif/color_ball_green.gif)
+![Tracking balle jaune](/tp2/gif/color_ball_yellow.gif)
+![Tracking balle bleue](/tp2/gif/color_ball_blue.gif)
+![Tracking balle rose](/tp2/gif/color_ball_pink.gif)
+![Tracking balle verte](/tp2/gif/color_ball_green.gif)
 
 ### Question 3 : Analyse du système de contrôle drone
 
@@ -115,6 +115,7 @@ python balls_tracker_tracking.py 0 blue            # Webcam, balle bleue
    - Maintient le drone centré sur la cible
 
 **Gestion de la distance** :
+
 - Distance relative calculée entre position balle et centre image
 - Normalisation entre -1 et 1 (0 = centré)
 - Utilisation comme consigne pour les mouvements correctifs
@@ -130,6 +131,7 @@ python balls_tracker_tracking.py 0 blue            # Webcam, balle bleue
 ### Question 5 : Implémentation du tracking "plus grosse balle"
 
 **Algorithme développé** :
+
 ```python
 if len(areas) > 0:
     max_area = max(areas)
@@ -139,6 +141,7 @@ if len(areas) > 0:
 ```
 
 **Avantages** :
+
 - Suivi cohérent d'une balle spécifique
 - Robuste aux variations mineures de taille
 - Simple à implémenter
@@ -146,12 +149,13 @@ if len(areas) > 0:
 ### Question 6 : Tests sur vidéos multi-balles
 
 **Mise en œuvre** :
+
 ```bash
 python balls_tracker_tracking.py ball6.webm pink largest
 python balls_tracker_tracking.py 0 yellow largest
 ```
 
-![Tracking plus grosse balle](gif/largest.gif)
+![Tracking plus grosse balle](/tp2/gif/largest.gif)
 
 **Validation** : Le système suit effectivement la plus grosse balle, même en présence de multiples cibles.
 
@@ -166,6 +170,7 @@ python balls_tracker_tracking.py 0 yellow largest
 ### Question 9 : Tracking avec continuité temporelle
 
 **Algorithme de continuité** :
+
 ```python
 if contouring_type == 'first':
     if not hasattr(track, "last_center") or track.last_center is None:
@@ -184,14 +189,16 @@ if contouring_type == 'first':
 ```
 
 **Utilisation** :
+
 ```bash
 python balls_tracker_tracking.py ball6.webm pink first
 python balls_tracker_tracking.py 0 pink first
 ```
 
-![Tracking première balle](gif/first_yellow_ball.gif)
+![Tracking première balle](/tp2/gif/first_yellow_ball.gif)
 
 **Avantages** :
+
 - Continuité temporelle assurée
 - Moins de "sauts" entre cibles
 - Comportement plus prévisible pour le contrôle drone
@@ -201,12 +208,14 @@ python balls_tracker_tracking.py 0 pink first
 **Fonctionnalité développée** : Apprentissage dynamique de nouvelles couleurs
 
 **Méthode** :
+
 1. Définition d'une zone ROI au centre de l'image
 2. Sur pression de 'r', calcul de la couleur HSV moyenne dans la ROI
 3. Génération automatique de bornes avec tolérances
 4. Application immédiate pour le tracking
 
 **Code d'apprentissage** :
+
 ```python
 def learn_color(frame):
     # Extraction ROI centrale
@@ -221,15 +230,17 @@ def learn_color(frame):
 ```
 
 **Utilisation** :
+
 ```bash
 python apprentissage.py
 # Placer la balle dans la zone centrale
 # Appuyer sur 'r' pour apprendre la couleur
 ```
 
-![Apprentissage couleur](gif/learning_color.gif)
+![Apprentissage couleur](/tp2/gif/learning_color.gif)
 
 **Avantages** :
+
 - Adaptation automatique à de nouvelles couleurs
 - Pas besoin de calibrer manuellement les bornes HSV
 - Interface utilisateur simple
@@ -237,11 +248,13 @@ python apprentissage.py
 ### Question 11 : Estimation de distance par interpolation
 
 **Méthodologie** :
+
 1. **Collecte de données** : Photos de balle à distances connues (40cm à 100cm)
 2. **Mesures** : Diamètre apparent en pixels pour chaque distance
 3. **Modélisation** : Relations mathématiques entre taille apparente et distance
 
 **Données collectées** :
+
 | Distance (cm) | Diamètre (px) |
 |---------------|---------------|
 | 40 | 96 |
@@ -253,29 +266,34 @@ python apprentissage.py
 
 **Modèles développés** :
 
-1. **Linéaire** : `Z(s) = -0.010424 × s + 1.342580`
-2. **Quadratique** : `Z(s) = 1.5337×10⁻⁴ × s² - 0.031313 × s + 1.9982`
+**Modèles développés** :
+
+1. **Linéaire** : $$Z(s) = -0.010424 \times s + 1.342580$$
+2. **Quadratique** : $$Z(s) = 1.5337 \times 10^{-4} \times s^2 - 0.031313 \times s + 1.9982$$
 
 **Principe physique** : Relation inverse entre taille apparente et distance
-```
-s = (f × S) / Z
-```
+
+$$s = \frac{f \times S}{Z}$$
+
 où :
+
 - s = diamètre apparent (pixels)
 - f = focale (pixels)  
 - S = diamètre réel (4 cm)
 - Z = distance caméra-objet
 
-![Graphique interpolation](gif/graph_calcul.png)
+![Graphique interpolation](/tp2/gif/graph_calcul.png)
 
 **Implémentation temps réel** :
+
 ```bash
 python calcuc_dist.py
 ```
 
-![Calcul distance](gif/calcul_distance.gif)
+![Calcul distance](/tp2/gif/calcul_distance.gif)
 
 **Résultats** :
+
 - Modèle quadratique plus précis que linéaire
 - Erreurs dues aux mouvements caméra et imprécisions de mesure
 - Validation sur distances inconnues concluante
@@ -283,12 +301,14 @@ python calcuc_dist.py
 ### Question 12 : Estimation par calibration caméra
 
 **Approche par calibration** :
+
 1. **Calibration avec échiquier** : 12 images d'échiquier 8×6
 2. **Extraction paramètres intrinsèques** : matrice caméra et coefficients de distorsion
 3. **Correction de distorsion** : `cv2.undistort()`
 4. **Calcul direct** : Utilisation de la formule du modèle pinhole
 
 **Code de calibration** :
+
 ```python
 # Détection des coins d'échiquier
 ret, corners = cv2.findChessboardCorners(gray, (8,6), None)
@@ -301,16 +321,18 @@ dst = cv2.undistort(image, mtx, dist, None, newcameramtx)
 ```
 
 **Paramètres extraits** :
+
 - **Matrice intrinsèque** : focale fx, fy et centre optique cx, cy
 - **Coefficients de distorsion** : k1, k2, k3 (radiale) + p1, p2 (tangentielle)
 
 **Calcul direct de distance** :
-```
-Z = (f × S) / s
-```
+
+$$Z = \frac{f \times S}{s}$$
+
 où f est la focale extraite de la calibration.
 
 **Comparaison avec Question 11** :
+
 | Aspect | Interpolation (Q11) | Calibration (Q12) |
 |--------|--------------------|--------------------|
 | **Principe** | Empirique | Théorique |
@@ -367,7 +389,8 @@ pip install opencv-python numpy matplotlib
 
 ### Scripts principaux
 
-1. **Tracking multi-couleurs** :
+- **Tracking multi-couleurs** :
+
 ```bash
 # Webcam, balle rose, plus grosse balle
 python balls_tracker_tracking.py 0 pink largest
@@ -376,19 +399,22 @@ python balls_tracker_tracking.py 0 pink largest
 python balls_tracker_tracking.py ball3.mp4 yellow first
 ```
 
-2. **Apprentissage automatique** :
+- **Apprentissage automatique** :
+
 ```bash
 python apprentissage.py
 # Placer balle au centre et appuyer sur 'r'
 ```
 
-3. **Estimation de distance** :
+- **Estimation de distance** :
+
 ```bash
 python calcuc_dist.py
 # Affichage temps réel des distances estimées
 ```
 
-4. **Calibration caméra** :
+- **Calibration caméra** :
+
 ```bash
 cd chess_board
 python track.py
@@ -398,6 +424,7 @@ python track.py
 ### Arguments disponibles
 
 **balls_tracker_tracking.py** :
+
 - `video` : Source vidéo (fichier ou "0" pour webcam)
 - `color` : Couleur à tracker (green, blue, pink, yellow)
 - `contouring_type` : Méthode de tracking (largest, first)
@@ -435,6 +462,7 @@ python track.py
 ### Contrôle de drone
 
 **Intégration avec autopylot_agent.py** :
+
 1. Détection balle → coordonnées (x,y)
 2. Calcul erreur par rapport au centre
 3. Application contrôleur PID
@@ -501,6 +529,7 @@ Ce TP a permis de développer un système complet de tracking de balles colorée
 ### ✅ **Applications pratiques**
 
 Le système développé constitue une base solide pour :
+
 - Contrôle automatique de drones
 - Systèmes de surveillance intelligente
 - Applications de réalité augmentée
@@ -513,15 +542,18 @@ Les techniques implémentées sont directement transférables vers des applicati
 ## Ressources et références
 
 ### Documentation technique
+
 - [OpenCV Color Spaces](https://docs.opencv.org/3.2.0/df/d9d/tutorial_py_colorspaces.html)
 - [HSV Values for OpenCV](https://stackoverflow.com/questions/10948589/choosing-correct-hsv-values-for-opencv-thresholding-with-inranges)
 - [Camera Calibration with OpenCV](https://docs.opencv.org/4.x/dc/dbb/tutorial_py_calibration.html)
 
 ### Projets connexes
+
 - [ARDrone AutoPylot](https://github.com/fabricejumel/ARDroneAutoPylot)
 - [Color Tracking ARDrone](https://github.com/JJLewis/ColorTracking-ARDrone2.0-Python)
 - [OpenCV Hacks](https://github.com/fabricejumel/OpenCV-Python-Hacks)
 
 ### Ressources pédagogiques
+
 - [Représentation des couleurs (Vidéo)](https://www.youtube.com/embed/CF4wuPLBaAA)
 - [Drone Ball Tracking Demo](https://www.youtube.com/watch?v=_3697dtyOz4)

@@ -220,7 +220,7 @@ python test_opencv_dnn_yolo_coco.py --bbox_dir /chemin/bbox_dir
 - Préservation des ratios d'aspect
 - Exemple : `bbox_000138_mouse.jpg`
 
-![mouse box](Captures_d_ecran/bbox_000138_mouse.jpg)
+![mouse box](/tp3/Captures_d_ecran/bbox_000138_mouse.jpg)
 
 **Génération de mosaïques** :
 
@@ -235,7 +235,7 @@ python test_opencv_dnn_yolo_coco.py --mosaic_output /chemin/mosaic
 - `mosaic_phone.jpg` : Compilation des téléphones détectés  
 - Disposition en grille automatique
 
-![mosaic mouse](Captures_d_ecran/mosaic_mouse.jpg)
+![mosaic mouse](/tp3/Captures_d_ecran/mosaic_mouse.jpg)
 
 ---
 
@@ -253,7 +253,7 @@ CLASSES = ['bottle of water','carrot','chocolate','cupcake','tiger']
 - **Carotte** (carrot)  
 - **Chocolat** (chocolate)
 - **Cupcake** (cupcake)
-- **Tigre** - peluche (tiger)
+- **Tigre** - (tiger)
 
 **Processus de création du dataset** :
 
@@ -266,9 +266,9 @@ CLASSES = ['bottle of water','carrot','chocolate','cupcake','tiger']
    - 10% test
 5. **Entraînement** : Lancement de l'apprentissage sur Roboflow
 
-![Robotflow](Captures_d_ecran/robotflow.png)
+![Robotflow](/tp3/Captures_d_ecran/robotflow.png)
 
-**Résultats** : Modèle fonctionnel avec bonnes performances sur objets spécifiques
+**Résultats** : Modèle fonctionnel pour la reconnaissance des objets ciblés, mais présentant quelques faux positifs malgré l'ajustement des seuils de confiance
 
 ### Question 3.2 : Entraînement Ultralytics
 
@@ -278,9 +278,9 @@ CLASSES = ['bottle of water','carrot','chocolate','cupcake','tiger']
 2. **Entraînement** : Lancement sous Google Colab en utilisant le format **YOLOv5nu**
 3. **Export ONNX** : Conversion au format ONNX pour déploiement
 
-> **Note** : Si la procédure d'export automatique de Roboflow vers Ultralytics ne fonctionne pas, export au format yolov5 pytorch sur ordinateur pour réinjection comme dataset sous Ultralytics.
+![Ultralytics](/tp3/Captures_d_ecran/Ultralytics.png)
 
-![Ultralytics](Captures_d_ecran/Ultralytics.png)
+**Résultats** : Modèle fonctionnel avec bonnes performances sur objets spécifiques et sans les faux positifs de Robotflow
 
 **Comparaison des plateformes** :
 
@@ -313,9 +313,11 @@ blob = cv2.dnn.blobFromImage(image, scalefactor=1/255, size=(640, 640), swapRB=T
 
 **Résultat final** :
 
-![notre modèle](Captures_d_ecran/model.gif)
+![notre modèle](/tp3/Captures_d_ecran/model.gif)
 
 Le modèle personnalisé fonctionne correctement et détecte efficacement les objets pour lesquels il a été entraîné.
+
+Cependant, le code présente des limitations en termes d'optimisation et les performances temps réel restent insuffisantes avec un débit d'environ 1 image toutes les 3-4 secondes.
 
 ---
 
