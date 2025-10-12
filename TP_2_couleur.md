@@ -38,16 +38,16 @@ Le code récupérera automatiquement les bonnes bornes HSV dans le dictionnaire.
 
 Exemples :  
 - `python .\balls_tracker_tracking.py ball3.mp4 yellow`  
-  ![Tracking balle jaune](/gif/color_ball_yellow.gif)  
+  ![Tracking balle jaune](/tp2/gif/color_ball_yellow.gif)  
 
 - `python .\balls_tracker_tracking.py ball3.mp4 blue`  
-  ![Tracking balle bleue](/gif/color_ball_blue.gif)  
+  ![Tracking balle bleue](/tp2/gif/color_ball_blue.gif)  
 
 - `python .\balls_tracker_tracking.py ball3.mp4 pink`  
-  ![Tracking balle rose](/gif/color_ball_pink.gif)  
+  ![Tracking balle rose](/tp2/gif/color_ball_pink.gif)  
 
 - `python .\balls_tracker_tracking.py ball3.mp4 green`  
-  ![Tracking balle verte](/gif/color_ball_green.gif)  
+  ![Tracking balle verte](/tp2/gif/color_ball_green.gif)  
 
 ---
 
@@ -112,7 +112,7 @@ Nous avons donc testé le script avec une autre vidéo contenant deux balles jau
   python .\balls_tracker_tracking.py 0 yellow largest
   ```
 
-![Tracking première balle jaune](/gif/largest.gif)
+![Tracking première balle jaune](/tp2/gif/largest.gif)
 
 ---
 
@@ -176,7 +176,9 @@ if contouring_type == 'first':
   ```
 
 - Exemples :
-![Video about tracking largest ball](/gif/first_yellow_ball.gif) 
+
+![Video about tracking largest ball](/tp2/gif/first_yellow_ball.gif)
+
 ---
 
 ### Question 10
@@ -206,25 +208,28 @@ Apprentissage automatique de la couleur d’une balle (via webcam) :
 python apprentissage.py
 ```
 
-![Apprentissage couleur](/gif/learning_color.gif)
+![Apprentissage couleur](/tp2/gif/learning_color.gif)
 
 ---
 
 ### Question 11
 
 Pour estimer la distance de la balle par interpolation :  
+
 - nous avons pris des photos à différentes distances connues,  
 - mesuré le diamètre apparent en pixels,  
 - établi la relation empirique :  
   \[ s = \frac{f \cdot S}{Z} \]
 
-où :  
+où :
+
 - \(S\) = diamètre réel de la balle,  
 - \(Z\) = distance caméra-balle,  
 - \(f\) = focale en pixels,  
 - \(s\) = diamètre apparent (px).  
 
-Exemple de données :  
+Exemple de données :
+
 - S = 4 cm  
 - Z = 40 cm → s = 96 px  
 - Z = 50 cm → s = 78 px  
@@ -240,9 +245,9 @@ Grâce à ces mesures et à ChatGPT qui a fait la régression, nous avons obtenu
 - **Quadratique** :  
   \[ Z(s) = 1.5337 \times 10^{-4} \cdot s^2 - 0.031313 \cdot s + 1.9982 \]
 
-![image](/gif/graph_calcul.png)
+![image](/tp2/gif/graph_calcul.png)
 
-![Calcul distance](/gif/calcul_distance.gif)
+![Calcul distance](/tp2/gif/calcul_distance.gif)
 
 Le modèle quadratique est plus précis, tandis que le modèle linéaire reste limité par les mouvements de caméra et les imprécisions de mesure du diamètre.
 
@@ -251,7 +256,8 @@ Le modèle quadratique est plus précis, tandis que le modèle linéaire reste l
 ### Question 12
 
 Dans cette question, nous avons utilisé la **calibration caméra** avec OpenCV.  
-À l’aide d’un motif d’échiquier, nous avons estimé :  
+À l’aide d’un motif d’échiquier, nous avons estimé :
+
 - la **matrice intrinsèque** (focale, centre optique),  
 - les **coefficients de distorsion** (radiale et tangentielle).  
 

@@ -47,21 +47,23 @@ Après avoir passé l'image dans un filtre gris pour n'avoir plus que des nuance
 
 Visage en rotation:
 
-![rotation visage](/image_gif_readme/1_a.png)
+![rotation visage](/tp1/image_gif_readme/1_a.png)
 
-![rotation visage](/image_gif_readme/1_b.png)
+![rotation visage](/tp1/image_gif_readme/1_b.png)
 
-![image genere par ia](/image_gif_readme/1_a.png)
+![image genere par ia](/tp1/image_gif_readme/1_a.png)
 
 dessin:
-![ebauche](/image_gif_readme/2_a.png)
 
-![dessin](/image_gif_readme/2_b.png)
+![ebauche](/tp1/image_gif_readme/2_a.png)
+
+![dessin](/tp1/image_gif_readme/2_b.png)
 
 Paréidolie:
-![Paréidolie](/image_gif_readme/2_c.png)
 
-![Paréidolie 2](/image_gif_readme/2_d.png)
+![Paréidolie](tp1/image_gif_readme/2_c.png)
+
+![Paréidolie 2](tp1/image_gif_readme/2_d.png)
 
 visage avec lunette:
 
@@ -70,6 +72,7 @@ visage avec lunette:
 ![lunette zoom](/image_gif_readme/3_b.png)
 
 famille:
+
 ![famille](/image_gif_readme/family.png)
 
 Bizarre, sur la photo de famille, il y a des boîtes en plus mais pourquoi donc ?

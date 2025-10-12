@@ -129,7 +129,7 @@ Exemple de sortie :
 python test_opencv_dnn_yolo_coco.py --bbox_dir /chemin/bbox_dir
 ```
 
-  ![mouse box](Captures_d_ecran/bbox_000138_mouse.jpg)  
+  ![mouse box](/tp3/Captures_d_ecran/bbox_000138_mouse.jpg)  
 
 - Possibilité de générer une **mosaïque des détections** :
 
@@ -137,7 +137,7 @@ python test_opencv_dnn_yolo_coco.py --bbox_dir /chemin/bbox_dir
 python test_opencv_dnn_yolo_coco.py --mosaic_output /chemin/mosaic
 ```
 
-  ![mosaic mouse](Captures_d_ecran/mosaic_mouse.jpg)  
+  ![mosaic mouse](/tp3/Captures_d_ecran/mosaic_mouse.jpg)  
 
 ---
 
@@ -158,11 +158,11 @@ Jeu de données divisé en :
 ### Question 3.2 — Résultats d’entraînement  
 - Entraînement sur Roboflow :  
 
-  ![Robotflow](Captures_d_ecran/robotflow.png)  
+  ![Robotflow](/tp3/Captures_d_ecran/robotflow.png)  
 
 - Entraînement sur Ultralytics :  
 
-  ![Ultralytics](Captures_d_ecran/Ultralytics.png)  
+  ![Ultralytics](/tp3/Captures_d_ecran/Ultralytics.png)  
 
 ---
 
@@ -171,4 +171,4 @@ Après export en **format YOLOv5 ONNX**, nous avons adapté légèrement le scri
 
 Résultat :  
 
-![notre modèle](Captures_d_ecran/model.gif)  
+![notre modèle](/tp3/Captures_d_ecran/model.gif)  

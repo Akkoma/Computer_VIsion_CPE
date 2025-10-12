@@ -51,8 +51,10 @@ La partie importante du code est la suivante:
 ```
 
 On initialise notre detecteur avec un dictionnaire et des paramètres.
+
 Les paramètres sont ceux par défault.
 On va charger un dictionnaire de tag aruco: `DICT_4X4_50` (dans notre cas des 4X4, ce qui est bizarre étant donné qu'il notre en 6x6, mais pas si on lui donne le dictionnaire de 6x6).
+
 Le dictionnaire contient donc 50 tag numéroté, ce qui veut dire qu'on va pouvoir identifier les tags.
 Une fois les tags reconnu on les dessinera en affichant leur id.
 
@@ -61,7 +63,9 @@ Une fois les tags reconnu on les dessinera en affichant leur id.
 En introduction, on a vu qu'une des applications de la détection de tag est la réalité augmenté. On va pouvoir inserer une image sur un flux d'une webcam.
 
 On pourra remplacer les tags:
+
 ![tag_recognition](/tp4/tag_image/tag_realite_augmente.gif)
 
 Ou utilisation plus géneral, en avoir 4 pour former un rectangle:
+
 ![tag_recognition](/tp4/tag_image/reality_augmented.gif)
