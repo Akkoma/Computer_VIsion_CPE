@@ -56,12 +56,12 @@ On va charger un dictionnaire de tag aruco: `DICT_4X4_50` (dans notre cas des 4X
 Le dictionnaire contient donc 50 tag numéroté, ce qui veut dire qu'on va pouvoir identifier les tags.
 Une fois les tags reconnu on les dessinera en affichant leur id.
 
-![tag_recognition](/tag_image/tag_recognition.gif)
+![tag_recognition](/tp4/tag_image/tag_recognition.gif)
 
 En introduction, on a vu qu'une des applications de la détection de tag est la réalité augmenté. On va pouvoir inserer une image sur un flux d'une webcam.
 
 On pourra remplacer les tags:
-![tag_recognition](/tag_image/tag_realite_augmente.gif)
+![tag_recognition](/tp4/tag_image/tag_realite_augmente.gif)
 
 Ou utilisation plus géneral, en avoir 4 pour former un rectangle:
-![tag_recognition](/tag_image/reality_augmented.gif)
+![tag_recognition](/tp4/tag_image/reality_augmented.gif)

@@ -26,4 +26,4 @@ TP_2_couleur
 
 - [TP 4 detection et localisation de TAG visuel](TP_4_detection_localisation_tag.md)
 
-- [TP 0 Intro](TP_0_intro.mdd)
+- [TP 0 Intro](TP_0_intro.md)
