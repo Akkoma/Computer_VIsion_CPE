@@ -18,12 +18,8 @@ pip install -r requirements.txt
 
 ## TP
 
-- [TP 1 Cascade de Haar](TP_1_cascade_de_haar.md)
-
-- [TP 2 Couleur](TP_2_couleur.md)
-TP_2_couleur
-- [TP 3 detection](TP_3_detection.md)
-
-- [TP 4 detection et localisation de TAG visuel](TP_4_detection_localisation_tag.md)
-
 - [TP 0 Intro](TP_0_intro.md)
+- [TP 1 Cascade de Haar](TP_1_cascade_de_haar.md)
+- [TP 2 Couleur](TP_2_couleur.md)
+- [TP 3 detection](TP_3_detection.md)
+- [TP 4 detection et localisation de TAG visuel](TP_4_detection_localisation_tag.md)

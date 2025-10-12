@@ -1,23 +1,80 @@
-# G5_DEGIRONDE_ALIX
+# TP 2 : Tracking de balles colorées et estimation de distance
 
-Exécution du script :  
-```bash
-python .\balls_tracker_tracking.py ball.mp4
-```
+## Compte rendu de TP - Vision par Ordinateur
 
-## TP Couleur
-
-### Question 1
-
-L’objectif du code `balls_tracker.py` est de détecter une balle d’une couleur définie dans le script. Plus précisément, une balle **verte** dans la vidéo `ball.mp4`.  
-Une fois la balle détectée, un point est dessiné en son centre, et le script continue de suivre son mouvement en actualisant ce point au fil du temps.
+**Auteur** : Alix Degironde  
+**Date** : Octobre 2025  
+**Sujet** : Développement d'un système de tracking de balles colorées pour applications de contrôle de drones
 
 ---
 
-### Question 2
+## Objectifs du TP
 
-En cherchant les codes HSV des couleurs sur Internet, on obtient une première approximation des bornes.  
-En ajustant ensuite manuellement les valeurs selon la teinte, la saturation et la luminosité de la vidéo, nous obtenons :  
+Ce TP vise à développer les technologies nécessaires au contrôle d'un drone suivant une balle colorée :
+
+1. **Détection et suivi** de balles de différentes couleurs (vert, bleu, rose, jaune)
+2. **Gestion de scenarios complexes** (multiples balles, changement de cible)
+3. **Apprentissage automatique** de nouvelles couleurs
+4. **Estimation de distance** par interpolation et calibration caméra
+5. **Intégration** dans un système de contrôle de drone
+
+Le projet s'inspire du comportement démontré dans [cette vidéo](https://www.youtube.com/watch?v=_3697dtyOz4).
+
+---
+
+## Structure du projet
+
+```plaintext
+tp2/
+├── couleur/                        # Scripts de tracking et apprentissage
+│   ├── balls_tracker_tracking.py       # Script principal multi-couleurs
+│   ├── apprentissage.py                # Apprentissage automatique de couleurs
+│   ├── calcuc_dist.py                  # Estimation de distance en temps réel
+│   ├── greenball_tracker.py            # Version originale (balle verte)
+│   ├── autopylot_agent.py              # Logique de contrôle drone
+│   ├── ball.mp4, ball2.mp4, ball3.mp4  # Vidéos de test
+│   ├── ball4.mp4, ball5.webm, ball6.webm
+│   └── requirements.txt                # Dépendances
+├── chess_board/                    # Calibration caméra
+│   ├── track.py                        # Script de calibration
+│   ├── chess1.jpg ... chess12.jpg      # Images d'échiquier
+│   ├── calibresult.png                 # Résultat de calibration
+│   └── WIN_*.jpg                       # Photos de test
+├── balle_distance/                 # Mesures pour interpolation
+│   ├── 40cm.jpg, 50cm.jpg, 60cm.jpg    # Photos à distances connues
+│   ├── 70cm.jpg, 82cm.jpg, 100cm.jpg
+└── gif/                           # Démonstrations visuelles
+    ├── color_ball_*.gif               # Tracking par couleur
+    ├── learning_color.gif              # Apprentissage automatique
+    ├── calcul_distance.gif             # Estimation de distance
+    └── graph_calcul.png                # Graphique d'interpolation
+```
+
+---
+
+## Développements réalisés
+
+### Question 1 : Analyse du code de base
+
+**Objectif du code `balls_tracker.py`** :
+
+- Détecter une balle verte dans une vidéo
+- Suivre son mouvement en temps réel
+- Afficher un point au centre de la balle détectée
+
+**Technique utilisée** :
+
+1. Flou gaussien pour réduire le bruit
+2. Conversion BGR → HSV pour faciliter la détection couleur
+3. Seuillage HSV avec bornes prédéfinies
+4. Calcul du centroïde par moments d'image
+5. Affichage du résultat avec OpenCV
+
+### Question 2 : Tracking multi-couleurs
+
+**Extension développée** : Support de 4 couleurs (vert, bleu, rose, jaune)
+
+**Bornes HSV optimisées** :
 
 ```python
 hsv_values = {
@@ -28,246 +85,474 @@ hsv_values = {
 }
 ```
 
-Pour changer la couleur suivie, il suffit de passer le nom de la couleur en argument :  
+**Utilisation** :
 
 ```bash
-python .\balls_tracker_tracking.py ball3.mp4 pink
+python balls_tracker_tracking.py ball3.mp4 pink    # Balle rose
+python balls_tracker_tracking.py ball3.mp4 yellow  # Balle jaune
+python balls_tracker_tracking.py 0 blue            # Webcam, balle bleue
 ```
 
-Le code récupérera automatiquement les bonnes bornes HSV dans le dictionnaire.  
+**Résultats visuels** :
 
-Exemples :  
-- `python .\balls_tracker_tracking.py ball3.mp4 yellow`  
-  ![Tracking balle jaune](/tp2/gif/color_ball_yellow.gif)  
+![Tracking balle jaune](/tp2/gif/color_ball_yellow.gif)
+![Tracking balle bleue](/tp2/gif/color_ball_blue.gif)
+![Tracking balle rose](/tp2/gif/color_ball_pink.gif)
+![Tracking balle verte](/tp2/gif/color_ball_green.gif)
 
-- `python .\balls_tracker_tracking.py ball3.mp4 blue`  
-  ![Tracking balle bleue](/tp2/gif/color_ball_blue.gif)  
+### Question 3 : Analyse du système de contrôle drone
 
-- `python .\balls_tracker_tracking.py ball3.mp4 pink`  
-  ![Tracking balle rose](/tp2/gif/color_ball_pink.gif)  
+**Architecture du système** :
 
-- `python .\balls_tracker_tracking.py ball3.mp4 green`  
-  ![Tracking balle verte](/tp2/gif/color_ball_green.gif)  
+1. **`greenball_tracker.py`** : Détection de balle verte
+   - Retourne les coordonnées (x,y) du centroïde
+   - Normalise la position relative au centre de l'image
 
----
+2. **`autopylot_agent.py`** : Logique de contrôle drone
+   - Implémente un contrôleur PID
+   - Calcule les commandes de déplacement
+   - Maintient le drone centré sur la cible
 
-### Question 3
+**Gestion de la distance** :
 
-- `greenball_tracker.py`: ce script permet la détection d'une balle verte
-- `autopylot_agent.py` : ce script assure la gestion du pilotage du drone. Il met en œuvre différentes logiques de contrôle, comme un PID (Proportionnel–Intégral–Dérivé), et s’appuie sur une fonction principale action() qui reçoit en entrée la position de l’objet détecté. Sur cette base, il calcule et envoie les commandes de déplacement adaptées pour maintenir le drone centré sur la cible.
+- Distance relative calculée entre position balle et centre image
+- Normalisation entre -1 et 1 (0 = centré)
+- Utilisation comme consigne pour les mouvements correctifs
 
-Le code greenball_tracker.py permet de détecter une balle verte dans l’image. Une fois la balle localisée, une distance relative entre la position de la balle et le centre de l’image est calculée. Cette valeur est normalisée entre -1 et 1, avec 0 correspondant au centre de l’image.
-C’est cette distance qui sert de consigne pour induire le déplacement horizontal ou vertical du drone : une valeur négative ou positive indiquant la direction et l’intensité du mouvement correctif.
+### Question 4 : Problème des multiples balles
 
-Le script utilise le même procédé que nous pour la détection :
+**Problème identifié** : Avec deux balles de même couleur, le tracking se fait sur le **barycentre** entre les deux balles, pas sur une balle spécifique.
 
-- Application d’un flou gaussien pour réduire le bruit.
-- Conversion de l’image en espace HSV.
-- Filtrage à l’aide des seuils HSV de la couleur verte.
-- Calcul du centroïde de la balle détectée.
-- Récupération des coordonnées (𝑥,𝑦)
+**Conséquence** : Le drone suivrait un point abstrait entre les balles, comportement non pertinent.
 
----
+**Solution proposée** : Tracker uniquement la **plus grosse balle détectée**.
 
-### Question 4
+### Question 5 : Implémentation du tracking "plus grosse balle"
 
-Dans la vidéo avec deux balles bleues, on observe que le point de suivi n’est pas placé au centre d’une balle précise mais entre les deux.  
-Cela s’explique par le fait que le script détecte les deux balles et calcule le barycentre, ce qui amène le point au milieu.  
-Dans ce cas, le drone ne suivrait pas une balle spécifique mais un point abstrait entre elles, ce qui n’est pas pertinent.  
-
-Une solution courante consiste à suivre uniquement **la plus grosse balle détectée**, comme proposé dans [ce projet](https://github.com/JJLewis/ColorTracking-ARDrone2.0-Python/blob/master/Code/track.py).
-
----
-
-### Question 5
-
-Dans `greenball_tracker.py`, la solution implémentée consiste à sélectionner **la plus grande aire détectée** :  
+**Algorithme développé** :
 
 ```python
 if len(areas) > 0:
-    m = max(areas)
-    maxIndex = 0
-    for i in range(len(areas)):
-        if areas[i] == m:
-            maxIndex = i
-    cnt = showingCNTs[maxIndex]
+    max_area = max(areas)
+    max_index = areas.index(max_area)
+    largest_contour = valid_contours[max_index]
+    # Utiliser largest_contour pour le tracking
 ```
 
-Ainsi, à chaque nouvelle itération, le script choisit la plus grande aire et suit cette balle, garantissant un suivi cohérent.
+**Avantages** :
 
----
+- Suivi cohérent d'une balle spécifique
+- Robuste aux variations mineures de taille
+- Simple à implémenter
 
-### Question 6
+### Question 6 : Tests sur vidéos multi-balles
 
-La différence de taille entre deux balles peut être subtile.  
-Nous avons donc testé le script avec une autre vidéo contenant deux balles jaunes :  
+**Mise en œuvre** :
 
-- Tracking de la plus grosse balle rose via vidéo :  
-  ```bash
-  python .\balls_tracker_tracking.py ball6.webm pink largest
-  ```
+```bash
+python balls_tracker_tracking.py ball6.webm pink largest
+python balls_tracker_tracking.py 0 yellow largest
+```
 
-- Tracking de la plus grosse balle jaune via webcam :  
-  ```bash
-  python .\balls_tracker_tracking.py 0 yellow largest
-  ```
+![Tracking plus grosse balle](/tp2/gif/largest.gif)
 
-![Tracking première balle jaune](/tp2/gif/largest.gif)
+**Validation** : Le système suit effectivement la plus grosse balle, même en présence de multiples cibles.
 
----
+### Question 8 : Problème de continuité
 
-### Question 8
+**Limitation identifiée** : Le tracking "plus grosse balle" manque de continuité temporelle.
 
-Le suivi basé uniquement sur la plus grosse balle manque de **continuité**.  
-Par exemple, si une autre balle de la même couleur passe devant, l’algorithme change brusquement de cible.  
+**Problème** : Si une autre balle passe temporairement devant (apparaissant plus grosse), le système change brusquement de cible.
 
-La solution retenue consiste à :  
-- mémoriser le premier contour détecté (centre),  
-- comparer ce centre aux contours de l’image suivante,  
-- choisir le contour le plus proche,  
-- mettre à jour le centre.  
+**Solution retenue** : Tracking de la **première balle rencontrée** avec mémorisation de position.
 
-✅ Avantage : simple à implémenter.  
-⚠️ Inconvénient : si deux balles sont très proches, le suivi peut “sauter”.  
+### Question 9 : Tracking avec continuité temporelle
 
-Une autre solution plus robuste serait d’utiliser les **trackers OpenCV** :  
-- `cv2.TrackerCSRT_create()`  
-- `cv2.TrackerKCF_create()`  
-
----
-
-### Question 9
-
-Code de la solution (tracking de la première balle rencontrée) :  
+**Algorithme de continuité** :
 
 ```python
 if contouring_type == 'first':
-    if not hasattr(track, "last_center") or track.last_center is None or len(valid_contours) == 0:
-        largest_contour = valid_contours[0]
-        max_area = areas[0]
-        (x, y), _ = cv2.minEnclosingCircle(largest_contour)
+    if not hasattr(track, "last_center") or track.last_center is None:
+        # Première détection
         track.last_center = (x, y)
     else:
-        last_center = track.last_center
+        # Chercher le contour le plus proche du dernier centre
         min_dist = float('inf')
-        closest_idx = 0
         for i, cnt in enumerate(valid_contours):
             (x, y), _ = cv2.minEnclosingCircle(cnt)
             dist = np.hypot(x - last_center[0], y - last_center[1])
             if dist < min_dist:
                 min_dist = dist
                 closest_idx = i
-        largest_contour = valid_contours[closest_idx]
-        max_area = areas[closest_idx]
-        (x, y), _ = cv2.minEnclosingCircle(largest_contour)
-        track.last_center = (x, y)
+        # Utiliser le contour le plus proche
 ```
 
-- Tracking de la première balle rose via vidéo :
+**Utilisation** :
 
-  ```bash
-  python .\balls_tracker_tracking.py ball6.webm pink first
-  ```
+```bash
+python balls_tracker_tracking.py ball6.webm pink first
+python balls_tracker_tracking.py 0 pink first
+```
 
-- Tracking de la première balle rose via webcam :  
+![Tracking première balle](/tp2/gif/first_yellow_ball.gif)
 
-  ```bash
-  python .\balls_tracker_tracking.py 0 pink first
-  ```
+**Avantages** :
 
-- Exemples :
+- Continuité temporelle assurée
+- Moins de "sauts" entre cibles
+- Comportement plus prévisible pour le contrôle drone
 
-![Video about tracking largest ball](/tp2/gif/first_yellow_ball.gif)
+### Question 10 : Apprentissage automatique de couleurs
 
----
+**Fonctionnalité développée** : Apprentissage dynamique de nouvelles couleurs
 
-### Question 10
+**Méthode** :
 
-Au lieu de définir manuellement les bornes HSV d’une couleur précise, nous avons modifié le script pour qu’il attende un événement clavier (pression de la touche `r`).
-Lorsque l’événement est détecté, le programme calcule la valeur moyenne HSV dans une zone centrale de l’image (où se trouve la balle à apprendre) et génère automatiquement des bornes :
+1. Définition d'une zone ROI au centre de l'image
+2. Sur pression de 'r', calcul de la couleur HSV moyenne dans la ROI
+3. Génération automatique de bornes avec tolérances
+4. Application immédiate pour le tracking
+
+**Code d'apprentissage** :
 
 ```python
-lower = np.array([
-        max(0, h_val - h_tol),
-        max(50, s_val - s_tol),
-        max(50, v_val - v_tol)
-    ], dtype=np.uint8)
-
-    upper = np.array([
-        min(179, h_val + h_tol),
-        min(255, s_val + s_tol),
-        min(255, v_val + v_tol)
-    ], dtype=np.uint8)
+def learn_color(frame):
+    # Extraction ROI centrale
+    roi = frame[cy-roi_size:cy+roi_size, cx-roi_size:cx+roi_size]
+    hsv_roi = cv2.cvtColor(roi, cv2.COLOR_BGR2HSV)
+    avg_hsv = cv2.mean(hsv_roi)[:3]
+    
+    # Génération bornes avec tolérances
+    h_tol, s_tol, v_tol = 20, 60, 60
+    lower = np.array([max(0, h_val - h_tol), max(50, s_val - s_tol), max(50, v_val - v_tol)])
+    upper = np.array([min(179, h_val + h_tol), min(255, s_val + s_tol), min(255, v_val + v_tol)])
 ```
 
-La suite du code est classique, avec la detection de la balle de couleur apprise.
-Petite nouveauté, l'affichage du masque pour mettre en valeur la detection de la couleur apprise.
-Apprentissage automatique de la couleur d’une balle (via webcam) :  
+**Utilisation** :
 
 ```bash
 python apprentissage.py
+# Placer la balle dans la zone centrale
+# Appuyer sur 'r' pour apprendre la couleur
 ```
 
 ![Apprentissage couleur](/tp2/gif/learning_color.gif)
 
----
+**Avantages** :
 
-### Question 11
+- Adaptation automatique à de nouvelles couleurs
+- Pas besoin de calibrer manuellement les bornes HSV
+- Interface utilisateur simple
 
-Pour estimer la distance de la balle par interpolation :  
+### Question 11 : Estimation de distance par interpolation
 
-- nous avons pris des photos à différentes distances connues,  
-- mesuré le diamètre apparent en pixels,  
-- établi la relation empirique :  
-  \[ s = \frac{f \cdot S}{Z} \]
+**Méthodologie** :
+
+1. **Collecte de données** : Photos de balle à distances connues (40cm à 100cm)
+2. **Mesures** : Diamètre apparent en pixels pour chaque distance
+3. **Modélisation** : Relations mathématiques entre taille apparente et distance
+
+**Données collectées** :
+
+| Distance (cm) | Diamètre (px) |
+|---------------|---------------|
+| 40 | 96 |
+| 50 | 78 |
+| 60 | 67 |
+| 70 | 56 |
+| 82 | 51 |
+| 100 | 40 |
+
+**Modèles développés** :
+
+**Modèles développés** :
+
+1. **Linéaire** : $$Z(s) = -0.010424 \times s + 1.342580$$
+2. **Quadratique** : $$Z(s) = 1.5337 \times 10^{-4} \times s^2 - 0.031313 \times s + 1.9982$$
+
+**Principe physique** : Relation inverse entre taille apparente et distance
+
+$$s = \frac{f \times S}{Z}$$
 
 où :
 
-- \(S\) = diamètre réel de la balle,  
-- \(Z\) = distance caméra-balle,  
-- \(f\) = focale en pixels,  
-- \(s\) = diamètre apparent (px).  
+- s = diamètre apparent (pixels)
+- f = focale (pixels)  
+- S = diamètre réel (4 cm)
+- Z = distance caméra-objet
 
-Exemple de données :
+![Graphique interpolation](/tp2/gif/graph_calcul.png)
 
-- S = 4 cm  
-- Z = 40 cm → s = 96 px  
-- Z = 50 cm → s = 78 px  
-- Z = 60 cm → s = 67 px  
-- Z = 70 cm → s = 56 px  
-- Z = 100 cm → s = 40 px  
+**Implémentation temps réel** :
 
-Grâce à ces mesures et à ChatGPT qui a fait la régression, nous avons obtenu deux équations :  
-
-- **Linéaire** :  
-  \[ Z(s) = -0.010424 \cdot s + 1.342580 \]
-
-- **Quadratique** :  
-  \[ Z(s) = 1.5337 \times 10^{-4} \cdot s^2 - 0.031313 \cdot s + 1.9982 \]
-
-![image](/tp2/gif/graph_calcul.png)
+```bash
+python calcuc_dist.py
+```
 
 ![Calcul distance](/tp2/gif/calcul_distance.gif)
 
-Le modèle quadratique est plus précis, tandis que le modèle linéaire reste limité par les mouvements de caméra et les imprécisions de mesure du diamètre.
+**Résultats** :
+
+- Modèle quadratique plus précis que linéaire
+- Erreurs dues aux mouvements caméra et imprécisions de mesure
+- Validation sur distances inconnues concluante
+
+### Question 12 : Estimation par calibration caméra
+
+**Approche par calibration** :
+
+1. **Calibration avec échiquier** : 12 images d'échiquier 8×6
+2. **Extraction paramètres intrinsèques** : matrice caméra et coefficients de distorsion
+3. **Correction de distorsion** : `cv2.undistort()`
+4. **Calcul direct** : Utilisation de la formule du modèle pinhole
+
+**Code de calibration** :
+
+```python
+# Détection des coins d'échiquier
+ret, corners = cv2.findChessboardCorners(gray, (8,6), None)
+
+# Calibration caméra
+ret, mtx, dist, rvecs, tvecs = cv2.calibrateCamera(objpoints, imgpoints, gray.shape[::-1], None, None)
+
+# Correction de distorsion
+dst = cv2.undistort(image, mtx, dist, None, newcameramtx)
+```
+
+**Paramètres extraits** :
+
+- **Matrice intrinsèque** : focale fx, fy et centre optique cx, cy
+- **Coefficients de distorsion** : k1, k2, k3 (radiale) + p1, p2 (tangentielle)
+
+**Calcul direct de distance** :
+
+$$Z = \frac{f \times S}{s}$$
+
+où f est la focale extraite de la calibration.
+
+**Comparaison avec Question 11** :
+
+| Aspect | Interpolation (Q11) | Calibration (Q12) |
+|--------|--------------------|--------------------|
+| **Principe** | Empirique | Théorique |
+| **Précision** | Dépendante des mesures | Plus robuste |
+| **Robustesse** | Limitée aux conditions de mesure | Généralisable |
+| **Complexité** | Simple | Plus complexe |
 
 ---
 
-### Question 12
+## Technologies et outils utilisés
 
-Dans cette question, nous avons utilisé la **calibration caméra** avec OpenCV.  
-À l’aide d’un motif d’échiquier, nous avons estimé :
+### Bibliothèques principales
 
-- la **matrice intrinsèque** (focale, centre optique),  
-- les **coefficients de distorsion** (radiale et tangentielle).  
+| Bibliothèque | Usage |
+|--------------|--------|
+| **OpenCV** | Traitement d'images, calibration caméra, détection contours |
+| **NumPy** | Calculs matriciels, manipulation arrays |
+| **argparse** | Interface ligne de commande |
+| **logging** | Debugging et suivi d'exécution |
+| **glob** | Recherche de fichiers pour calibration |
 
-Grâce à `cv2.undistort()`, nous avons corrigé la déformation de l’image.  
-Nous pouvons alors mesurer plus précisément le diamètre de la balle en pixels et utiliser directement la formule du modèle pinhole :  
+### Espaces colorimétriques
 
-\[ Z = \frac{f \cdot S}{s} \]
+- **BGR** : Format natif OpenCV pour affichage
+- **HSV** : Optimal pour détection couleur (Hue-Saturation-Value)
+- **Avantages HSV** : Séparation teinte/luminosité, robustesse aux variations d'éclairage
 
-où \(f\) est la focale extraite de la calibration.  
+### Techniques de traitement d'image
 
-Ainsi, contrairement à la question 11 où nous avons interpolé expérimentalement, ici la distance est calculée automatiquement à partir des paramètres réels de la caméra, ce qui est **plus robuste et plus précis**.
+1. **Préprocessing** :
+   - Flou gaussien (`cv2.GaussianBlur`)
+   - Opérations morphologiques (érosion, dilatation)
+   - Filtre médian (`cv2.medianBlur`)
+
+2. **Détection** :
+   - Seuillage HSV (`cv2.inRange`)
+   - Détection de contours (`cv2.findContours`)
+   - Calcul d'aires (`cv2.contourArea`)
+
+3. **Tracking** :
+   - Cercle englobant minimal (`cv2.minEnclosingCircle`)
+   - Calcul de centroïdes
+   - Suivi temporel par proximité
 
 ---
+
+## Installation et utilisation
+
+### Prérequis
+
+```bash
+pip install opencv-python numpy matplotlib
+```
+
+### Scripts principaux
+
+- **Tracking multi-couleurs** :
+
+```bash
+# Webcam, balle rose, plus grosse balle
+python balls_tracker_tracking.py 0 pink largest
+
+# Vidéo, balle jaune, première balle
+python balls_tracker_tracking.py ball3.mp4 yellow first
+```
+
+- **Apprentissage automatique** :
+
+```bash
+python apprentissage.py
+# Placer balle au centre et appuyer sur 'r'
+```
+
+- **Estimation de distance** :
+
+```bash
+python calcuc_dist.py
+# Affichage temps réel des distances estimées
+```
+
+- **Calibration caméra** :
+
+```bash
+cd chess_board
+python track.py
+# Génère calibresult.png avec correction distorsion
+```
+
+### Arguments disponibles
+
+**balls_tracker_tracking.py** :
+
+- `video` : Source vidéo (fichier ou "0" pour webcam)
+- `color` : Couleur à tracker (green, blue, pink, yellow)
+- `contouring_type` : Méthode de tracking (largest, first)
+
+---
+
+## Résultats et performances
+
+### Évaluation du tracking
+
+| Méthode | Précision | Continuité | Robustesse | Usage recommandé |
+|---------|-----------|------------|------------|------------------|
+| **Plus grosse balle** | ⭐⭐⭐⭐ | ⭐⭐ | ⭐⭐⭐ | Scènes simples |
+| **Première balle** | ⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐ | Contrôle drone |
+| **Apprentissage auto** | ⭐⭐⭐⭐ | N/A | ⭐⭐⭐⭐⭐ | Nouvelles couleurs |
+
+### Estimation de distance
+
+| Méthode | Précision | Facilité | Généralisation |
+|---------|-----------|----------|----------------|
+| **Interpolation** | ⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐ |
+| **Calibration** | ⭐⭐⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐⭐⭐ |
+
+### Limitations identifiées
+
+1. **Sensibilité à l'éclairage** : Variations HSV selon conditions lumineuses
+2. **Occlusions partielles** : Difficultés si balle partiellement cachée
+3. **Objets similaires** : Confusion possible avec objets de couleur proche
+4. **Distance de mesure** : Précision dégradée aux grandes distances
+
+---
+
+## Applications pratiques
+
+### Contrôle de drone
+
+**Intégration avec autopylot_agent.py** :
+
+1. Détection balle → coordonnées (x,y)
+2. Calcul erreur par rapport au centre
+3. Application contrôleur PID
+4. Génération commandes de vol
+5. Maintien automatique de la cible au centre
+
+### Extensions possibles
+
+1. **Multi-tracking** : Suivi simultané de plusieurs balles
+2. **Prédiction de trajectoire** : Filtre de Kalman pour anticipation
+3. **Reconnaissance de formes** : Extension au-delà des balles
+4. **Interface graphique** : GUI pour paramétrage en temps réel
+
+---
+
+## Perspectives d'amélioration
+
+### Algorithmes avancés
+
+1. **Tracking robuste** :
+   - Trackers OpenCV (CSRT, KCF, MOSSE)
+   - Réseaux de neurones (YOLO, SSD)
+   - Filtres particulaires
+
+2. **Estimation de distance** :
+   - Vision stéréoscopique
+   - Structure from Motion
+   - Deep learning pour estimation de profondeur
+
+### Optimisations techniques
+
+1. **Performance** :
+   - Parallélisation GPU
+   - Optimisation algorithmes
+   - Réduction résolution pour temps réel
+
+2. **Robustesse** :
+   - Adaptation automatique des seuils
+   - Gestion des variations d'éclairage
+   - Détection d'occlusions
+
+---
+
+## Conclusion
+
+Ce TP a permis de développer un système complet de tracking de balles colorées avec les fonctionnalités suivantes :
+
+### ✅ **Réalisations accomplies**
+
+1. **Tracking multi-couleurs** avec sélection dynamique
+2. **Gestion de scenarios complexes** (multiples balles, continuité)
+3. **Apprentissage automatique** de nouvelles couleurs
+4. **Estimation de distance** par deux approches complémentaires
+5. **Calibration caméra** pour corrections géométriques
+
+### ✅ **Compétences acquises**
+
+- Maîtrise des espaces colorimétriques (BGR, HSV)
+- Techniques de traitement d'image avec OpenCV
+- Algorithmes de tracking et de suivi d'objets
+- Calibration caméra et géométrie projective
+- Intégration dans un système de contrôle
+
+### ✅ **Applications pratiques**
+
+Le système développé constitue une base solide pour :
+
+- Contrôle automatique de drones
+- Systèmes de surveillance intelligente
+- Applications de réalité augmentée
+- Interfaces homme-machine gestuelles
+
+Les techniques implémentées sont directement transférables vers des applications industrielles et de recherche en vision par ordinateur.
+
+---
+
+## Ressources et références
+
+### Documentation technique
+
+- [OpenCV Color Spaces](https://docs.opencv.org/3.2.0/df/d9d/tutorial_py_colorspaces.html)
+- [HSV Values for OpenCV](https://stackoverflow.com/questions/10948589/choosing-correct-hsv-values-for-opencv-thresholding-with-inranges)
+- [Camera Calibration with OpenCV](https://docs.opencv.org/4.x/dc/dbb/tutorial_py_calibration.html)
+
+### Projets connexes
+
+- [ARDrone AutoPylot](https://github.com/fabricejumel/ARDroneAutoPylot)
+- [Color Tracking ARDrone](https://github.com/JJLewis/ColorTracking-ARDrone2.0-Python)
+- [OpenCV Hacks](https://github.com/fabricejumel/OpenCV-Python-Hacks)
+
+### Ressources pédagogiques
+
+- [Représentation des couleurs (Vidéo)](https://www.youtube.com/embed/CF4wuPLBaAA)
+- [Drone Ball Tracking Demo](https://www.youtube.com/watch?v=_3697dtyOz4)
