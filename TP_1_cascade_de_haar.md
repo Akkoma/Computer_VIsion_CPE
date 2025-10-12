@@ -67,13 +67,13 @@ Paréidolie:
 
 visage avec lunette:
 
-![lunette casquette](/image_gif_readme/3_a.png)
+![lunette casquette](/tp1/image_gif_readme/3_a.png)
 
-![lunette zoom](/image_gif_readme/3_b.png)
+![lunette zoom](/tp1/image_gif_readme/3_b.png)
 
 famille:
 
-![famille](/image_gif_readme/family.png)
+![famille](/tp1/image_gif_readme/family.png)
 
 Bizarre, sur la photo de famille, il y a des boîtes en plus mais pourquoi donc ?
 
@@ -90,6 +90,7 @@ Chaqu'un gère des choses différentes dans le traitement:
 - **minSize**
 Commencons par le paramètre minSize, minSize gère la taille de l'image, effectivement notre classifieur trouve des visages grâces a des rectangles d'une taille, si l'image est trop grande pour ces rectangles, le classifieur aura tendance a voir des visages la ou il n'y en pas.
 Ce qui est le cas pour la photo de famille, en augmentant le paramètre, on retrouve le bon nombre de visage:
+
 ![famille](/image_gif_readme/family_min_size_300.png)
 
 Pour la suite, on a gardé exprès le mauvais paramètre, cela nous permet de mettre plus en lumière les différents paramètres.
@@ -99,15 +100,18 @@ Pour la suite, on a gardé exprès le mauvais paramètre, cela nous permet de me
 scaleFactor est le facteur de réduction de l'image à chaque itération du classifieurs, par exemple, a 1.1 l'image sera réduite de 1.1 à chaque étape. Plus il est petit, plus on est précis mais plus on est lent, et inversement.
 
 scaleFactor = 1.01
-![famille](/image_gif_readme/family_scale_1_01.png)
+
+![famille](/tp1/image_gif_readme/family_scale_1_01.png)
 45 visages 21 secondes (45 car l'image est trop grande)
 
 scaleFactor = 1.5
-![famille](/image_gif_readme/family_scale_1_5.png)
+
+![famille](/tp1/image_gif_readme/family_scale_1_5.png)
 5 visages en 0.6 secondes
 
 scaleFactor = 1.99
-![famille](/image_gif_readme/family_scale_1_99.png)
+
+![famille](/tp1/image_gif_readme/family_scale_1_99.png)
 1 visage
 
 - **minNeighbors**
@@ -115,14 +119,18 @@ scaleFactor = 1.99
 minNeighbors est le paramètre gérant le nombre minimum de rectangles voisins requis pour qu’un objet soit retenu comme détecté. Plus il est grand plus la détection est stricte et inversement.
 
 minNeighbors = 2
-![famille](/image_gif_readme/family_min_nei_2.png)
+
+![famille](/tp1/image_gif_readme/family_min_nei_2.png)
 16 visages
 
 minNeighbors = 7
-![famille](/image_gif_readme/family_min_nei_7.png)
+
+![famille](/tp1/image_gif_readme/family_min_nei_7.png)
 9 visages
+
 minNeighbors = 50
-![famille](/image_gif_readme/family_min_nei_50.png)
+
+![famille](/tp1/image_gif_readme/family_min_nei_50.png)
 1 visages
 
 ## Cascade de Haar: traitements en temps réel via OpenCV
@@ -149,9 +157,9 @@ while True:
     ret, frame = cap.read()
 ```
 
-![face detection](/image_gif_readme/face_detection.png)
+![face detection](/tp1/image_gif_readme/face_detection.png)
 
-![julien doré](/image_gif_readme/face_detection_with_julien.gif)
+![julien doré](/tp1/image_gif_readme/face_detection_with_julien.gif)
 
 Il est possible de faire un screen de la boîte et de l'enregistrer:
 
@@ -177,8 +185,9 @@ Il est possible de faire un screen de la boîte et de l'enregistrer:
             logging.info(f"Saved face detection: {filename}")
 ```
 
-exemple: detection_20251003_2137_1.jpg
-![face detection](/face_detection\face_detections\detection_20251003_2137_1.jpg)
+exemple:
+
+![face detection](/tp1/face_detection\face_detections\detection_20251003_2137_1.jpg)
 
 ## Information sur Création d'un classifieur
 
